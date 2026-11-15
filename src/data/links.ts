@@ -100,9 +100,9 @@ export const linkGroups: LinkGroup[] = [
     items: [
       {
         name: "Starlink",
-        url: "https://www.starlink.com/residential?referral=RC-2421177-16688-68",
+        url: "https://starlink.com?referral=RC-2421177-16688-68",
         blurb: "High-speed satellite internet anywhere. Reliable connectivity for remote areas.",
-        perk: "Get a free month of service",
+        perk: "Get $100 off",
       },
       {
         name: "Litter Robot",
