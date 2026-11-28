@@ -139,6 +139,12 @@ export const linkGroups: LinkGroup[] = [
         blurb: "160+ lab tests with insights from top doctors. Comprehensive health monitoring to catch issues early.",
         perk: "Get $25 off your first year",
       },
+      {
+        name: "Superpower",
+        url: "https://app.superpower.com/register?invite=57f8da45-499a-4e5b-9907-1e7f439bb018",
+        blurb: "100+ biomarkers from one blood draw, with a personalized action plan, AI insights, and an on-demand care team.",
+        perk: "Get $50 to use on supplements",
+      },
     ],
   },
   {
