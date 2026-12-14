@@ -1,43 +1,24 @@
 # tannerwj.com
 
-Personal site of Tanner Johnson — systems architect & vibe coder.
+Tanner Johnson’s personal site. Astro 7 builds static files in `dist/` for Cloudflare. The production branch is `master`.
 
-## Stack
+## Local development
 
-**Astro 5**, static output, deployed to **Cloudflare Pages**.
-No CMS, no database — content lives in typed data files.
+Use Node.js 22.23.4 or later in the 22.x series, or Node.js 24.8.0 or newer.
 
-## Adding a project
+- `npm ci` installs dependencies and enables the pre-commit hook.
+- `npm run dev` starts the development server at http://localhost:4321.
+- `npm run build` builds the static site.
+- `npm run check` builds the site and runs the HTTP tests locally. The pre-commit hook runs the same check.
 
-Edit `src/data/projects.ts` and append one entry:
+## Content
 
-```ts
-{
-  name: "My Thing",
-  url: "https://mything.tannerwj.com",
-  description: "One or two sentences.",
-  category: "app", // app | tool | game | experiment | site | client | oss
-  tags: ["AI", "Fun"],
-  featured: true, // shows in the home-page bento (keep to ~4)
-  status: "live", // live | active | archived
-  cover: "/covers/my-thing.webp", // optional, shown on card hover
-},
-```
+- Edit `src/data/site.ts` for site metadata and navigation.
+- Edit `src/data/projects.ts` for the project directory and `/llms.txt`. The homepage shows the first four featured projects.
+- Edit `src/data/links.ts` for referrals and social profiles. Each referral has a share page at `/s/<slug>` that opens its row on `/links`.
 
-That's it — home, `/projects`, filters, sitemap, and `llms.txt` derive from this file.
+To refresh share images, run `npx playwright install chromium --only-shell` once, then `node scripts/generate-og.mjs`. You can also set `CHROME_PATH` to an existing Chromium executable. Commit the updated images in `public/` with the content changes.
 
-Referral links live in `src/data/links.ts` (powers `/uses` and `/links`).
+## Browser tests
 
-## Branches & deploys
-
-- `master` → production (apex, served by the `tannerwj-com` worker)
-- `redesign` → staging Pages project `tannerwj-beta` → `beta.tannerwj.com`
-  (auto-deploys on push; build command `npm run build`, output `dist`)
-
-## Local dev
-
-```bash
-npm install
-npm run dev    # http://localhost:4321
-npm run build  # outputs to dist/
-```
+With Chromium listening on `127.0.0.1:9222`, run `npm run test:e2e -- --target chromium`. Tests default to the live site. Set `E2E_BASE_URL` to test a local server instead.

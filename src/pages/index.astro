@@ -4,11 +4,10 @@ import ProjectCard from "../components/ProjectCard.astro";
 import Terminal from "../components/Terminal.astro";
 import { featuredProjects, projects } from "../data/projects";
 
-const [p1, p2, p3, p4] = featuredProjects;
 const count = projects.length;
 ---
 
-<Base title="Tanner Johnson — Principal Engineer" path="/">
+<Base>
   <section class="hero wrap">
     <div class="hero-top reveal">
       <span class="status-dot" aria-hidden="true"></span>
@@ -40,10 +39,9 @@ const count = projects.length;
     </div>
 
     <div class="bento">
-      {p1 && <ProjectCard project={p1} span="span-3" delay={0} />}
-      {p2 && <ProjectCard project={p2} span="span-3" delay={1} />}
-      {p3 && <ProjectCard project={p3} span="span-2" delay={0} />}
-      {p4 && <ProjectCard project={p4} span="span-2" delay={1} />}
+      {featuredProjects.slice(0, 4).map((project, index) => (
+        <ProjectCard project={project} span={index < 2 ? "span-3" : "span-2"} delay={index % 2} />
+      ))}
       <a class="card span-2 reveal" data-delay="2" href="/projects">
         <span class="card-body">
           <span class="card-top">

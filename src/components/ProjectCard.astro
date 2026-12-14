@@ -4,22 +4,20 @@ import type { Project } from "../data/projects";
 interface Props {
   project: Project;
   span?: string;
-  reveal?: boolean;
   delay?: number;
 }
 
-const { project, span = "span-2", reveal = true, delay = 0 } = Astro.props;
+const { project, span, delay } = Astro.props;
 const host = project.url.replace(/^https?:\/\//, "").replace(/\/$/, "");
-const cls = `card ${span}${reveal ? " reveal" : ""}`;
 ---
 
 <a
-  class={cls}
+  class:list={["card", span, { reveal: delay !== undefined }]}
   href={project.url}
   target="_blank"
   rel="noopener"
   data-category={project.category}
-  data-delay={reveal ? String(delay) : undefined}
+  data-delay={delay}
 >
   {project.cover && (
     <span class="cover" aria-hidden="true">

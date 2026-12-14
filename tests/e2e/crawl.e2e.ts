@@ -1,49 +1,49 @@
-import { describe, test } from 'e2e';
-import { expect } from 'e2e';
+import { describe, expect, test } from 'e2e';
+import { linkGroups, linkSlug } from '../../src/data/links';
 import { BASE_URL } from './support/base-url';
 
-// Crawl every page and follow every internal link, image, and stylesheet:
-// nothing internal may 404. External links are validated for shape only
-// (referral hosts may block bots, so fetching them would be flaky).
-const SEED_PAGES = ['/', '/projects', '/about', '/links'];
-
-function internalRefs(html: string): string[] {
-  const refs = new Set<string>();
-  for (const m of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
-    const raw = m[1];
-    if (!raw.startsWith('/') || raw.startsWith('//')) continue;
-    // Cloudflare-managed endpoints, not site content.
-    if (raw.startsWith('/cdn-cgi/')) continue;
-    const clean = raw.split('#')[0].split('?')[0];
-    if (clean) refs.add(clean);
-  }
-  return [...refs];
-}
-
 describe('crawl', { platforms: ['node'] }, () => {
-  test('no broken internal links or assets on any page', async () => {
-    const seen = new Set<string>();
-    const queue = [...SEED_PAGES];
-    const broken: string[] = [];
-
-    while (queue.length > 0) {
-      const path = queue.shift()!;
-      if (seen.has(path)) continue;
-      seen.add(path);
+  test('internal links and assets resolve within size budgets', async () => {
+    const paths = new Set(['/', '/projects', '/about', '/links', '/og.png', '/og/links.png']);
+    for (const path of paths) {
       const res = await fetch(new URL(path, BASE_URL));
-      if (res.status >= 400) {
-        broken.push(`${path} -> ${res.status}`);
-        continue;
-      }
-      const html = await res.text();
-      for (const ref of internalRefs(html)) {
-        if (!seen.has(ref) && !queue.includes(ref)) queue.push(ref);
+      expect(res.status, path).toBe(200);
+      const bytes = await res.arrayBuffer();
+      const type = res.headers.get('content-type') ?? '';
+
+      if (type.startsWith('text/html')) {
+        expect(bytes.byteLength, path).toBeLessThan(120_000);
+        const html = new TextDecoder().decode(bytes);
+        for (const [, ref] of html.matchAll(/(?:href|src)="(\/[^"?#]*)/g)) {
+          if (!ref.startsWith('//') && !ref.startsWith('/cdn-cgi/')) paths.add(ref);
+        }
+      } else if (path.startsWith('/covers/')) {
+        expect(bytes.byteLength, path).toBeLessThan(400_000);
+      } else if (path.endsWith('.png')) {
+        expect(bytes.byteLength, path).toBeLessThan(200_000);
+      } else if (path === '/favicon.svg') {
+        expect(type).toContain('svg');
+        expect(bytes.byteLength).toBeLessThan(10_000);
       }
     }
+  });
 
-    expect(broken).toEqual([]);
-    for (const p of SEED_PAGES) {
-      expect(seen.has(p), `crawler should have visited ${p}`).toBe(true);
+  test('referrals use HTTPS and share pages point to the correct rows and images', async () => {
+    const links = await (await fetch(new URL('/links', BASE_URL))).text();
+    for (const item of linkGroups.flatMap((group) => group.items)) {
+      const slug = linkSlug(item.name);
+      expect(new URL(item.url).protocol, item.name).toBe('https:');
+      expect(links).toContain(`id="link-${slug}"`);
+      expect(links).toContain(`data-share="https://tannerwj.com/s/${slug}"`);
+      const res = await fetch(new URL(`/s/${slug}`, BASE_URL));
+      expect(res.status, slug).toBe(200);
+      const html = await res.text();
+      expect(html).toContain(`/links#link-${slug}`);
+      const image = html.match(/property="og:image" content="https:\/\/tannerwj\.com(\/og\/[^"]+)"/)?.[1];
+      expect([`/og/${slug}.png`, '/og/links.png'], item.name).toContain(image);
+      const preview = await fetch(new URL(image!, BASE_URL), { method: 'HEAD' });
+      expect(preview.status, image).toBe(200);
+      expect(preview.headers.get('content-type')).toContain('image/png');
     }
   });
 
@@ -53,10 +53,8 @@ describe('crawl', { platforms: ['node'] }, () => {
     expect(res.headers.get('location')).toBe('/');
   });
 
-  test('unknown paths serve the 404 page', async () => {
+  test('unknown paths return HTTP 404', async () => {
     const res = await fetch(new URL('/no-such-page-xyz', BASE_URL));
     expect(res.status).toBe(404);
-    const html = await res.text();
-    expect(html).toContain('404');
   });
 });

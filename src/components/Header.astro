@@ -2,8 +2,7 @@
 import { nav } from "../data/site";
 
 const pathname = Astro.url.pathname;
-const current = nav.find((item) => item.href === pathname || (item.href !== "/" && pathname.startsWith(item.href + "/")))?.key
-  ?? (pathname === "/" ? "home" : "");
+const current = nav.find((item) => item.href === pathname || pathname.startsWith(item.href + "/"));
 ---
 
 <header class="site-header">
@@ -17,7 +16,7 @@ const current = nav.find((item) => item.href === pathname || (item.href !== "/" 
 
     <nav class="main-nav" aria-label="Primary">
       {nav.map((item) => (
-        <a href={item.href} aria-current={current === item.key ? "page" : undefined}>
+        <a href={item.href} aria-current={current === item ? "page" : undefined}>
           {item.label}
         </a>
       ))}
@@ -30,8 +29,8 @@ const current = nav.find((item) => item.href === pathname || (item.href !== "/" 
   </div>
   <nav class="mobile-menu" aria-label="Mobile">
     {nav.map((item) => (
-      <a href={item.href} aria-current={current === item.key ? "page" : undefined}>
-        /{item.key}
+      <a href={item.href} aria-current={current === item ? "page" : undefined}>
+        {item.href}
       </a>
     ))}
   </nav>

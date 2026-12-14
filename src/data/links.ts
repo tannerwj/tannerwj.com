@@ -1,9 +1,3 @@
-/**
- * Referral / affiliate links for /links.
- * To add a link: append to the right group. Keep the real referral URL —
- * friends use /links as a link-in-bio page, so every URL here must work.
- */
-
 export interface LinkItem {
   name: string;
   url: string;
@@ -11,12 +5,11 @@ export interface LinkItem {
   perk?: string;
 }
 
-export interface LinkGroup {
+interface LinkGroup {
   title: string;
   items: LinkItem[];
 }
 
-/** Stable per-link slug: row anchors are #link-<slug>, share pages are /s/<slug>. */
 export function linkSlug(name: string): string {
   return name
     .toLowerCase()
@@ -178,7 +171,7 @@ export const linkGroups: LinkGroup[] = [
   },
 ];
 
-export interface Social {
+interface Social {
   name: string;
   url: string;
   handle: string;

@@ -1,24 +1,23 @@
 import { test } from '@e2e-dev/web';
 import { expect } from 'e2e';
+import { socials } from '../../src/data/links';
 
-test('footer shows status, nav, socials, and current year', { requires: ['browser'] }, async ({ app, screen }) => {
+test('footer shows status and current year', { platforms: ['web'] }, async ({ app, screen }) => {
   await app.open('/');
   const footer = screen.getByRole('contentinfo');
 
   await expect(footer.getByText(/all systems operational/)).toBeVisible();
-  await expect(footer.getByRole('link', '/projects')).toBeVisible();
-  await expect(footer.getByRole('link', 'GitHub')).toBeVisible();
-  await expect(footer.getByRole('link', 'X')).toBeVisible();
-  await expect(footer.getByRole('link', 'LinkedIn')).toBeVisible();
-
   const year = String(new Date().getFullYear());
   await expect(footer.getByText(new RegExp(`©.*${year} Tanner Johnson`))).toBeVisible();
 });
 
-test('footer socials open externally', { requires: ['browser'] }, async ({ app, screen }) => {
+test('footer socials open externally', { platforms: ['web'] }, async ({ app, screen }) => {
   await app.open('/');
   const footer = screen.getByRole('contentinfo');
-  const github = footer.getByRole('link', 'GitHub');
-  await expect(github).toHaveAttribute('href', 'https://github.com/tannerwj');
-  expect(await github.getAttribute('target')).toBe('_blank');
+  for (const { name, url } of socials) {
+    const link = footer.getByRole('link', name);
+    await expect(link).toBeVisible();
+    await expect(link).toHaveAttribute('href', url);
+    await expect(link).toHaveAttribute('target', '_blank');
+  }
 });

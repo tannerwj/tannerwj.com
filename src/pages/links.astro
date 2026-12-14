@@ -2,10 +2,6 @@
 import Base from "../layouts/Base.astro";
 import { linkGroups, linkSlug } from "../data/links";
 import { site } from "../data/site";
-
-// Link-in-bio: the page friends get texted. Big tap targets, full-width rows.
-// Each row gets a stable #link-<slug> anchor, and the copy button shares the
-// row's /s/<slug> page (own OG preview) which bounces back to that anchor.
 ---
 
 <Base
@@ -69,8 +65,7 @@ import { site } from "../data/site";
 
   <script>
     function initLinks() {
-      // Per-row copy buttons: copy the deep link for that row.
-      document.querySelectorAll(".copy-link").forEach((btn) => {
+      document.querySelectorAll<HTMLButtonElement>(".copy-link").forEach((btn) => {
         if (btn.dataset.bound) return;
         btn.dataset.bound = "1";
         btn.addEventListener("click", async () => {
@@ -79,7 +74,7 @@ import { site } from "../data/site";
           try {
             await navigator.clipboard.writeText(url);
             ok = true;
-          } catch (e) {
+          } catch {
             try {
               const ta = document.createElement("textarea");
               ta.value = url;
@@ -89,7 +84,7 @@ import { site } from "../data/site";
               ta.select();
               ok = document.execCommand("copy");
               ta.remove();
-            } catch (e2) { /* clipboard unavailable */ }
+            } catch { return; }
           }
           if (ok) {
             btn.classList.add("done");
@@ -98,8 +93,7 @@ import { site } from "../data/site";
         });
       });
 
-      // Deep links: /links#link-<slug> scrolls to the row and highlights it.
-      const id = location.hash ? location.hash.slice(1) : "";
+      const id = location.hash.slice(1);
       if (id) {
         const el = document.getElementById(id);
         if (el && el.classList.contains("link-row")) {
@@ -107,7 +101,7 @@ import { site } from "../data/site";
           requestAnimationFrame(() => {
             el.scrollIntoView({ behavior: smooth ? "smooth" : "auto", block: "center" });
             el.classList.remove("flash");
-            void el.offsetWidth; // restart the animation if re-triggered
+            void el.offsetWidth;
             el.classList.add("flash");
             setTimeout(() => el.classList.remove("flash"), 2600);
           });

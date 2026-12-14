@@ -1,7 +1,6 @@
 User-agent: *
 Allow: /
 
-# AI crawlers are welcome — this site is built to be read by humans and agents alike.
 User-agent: GPTBot
 Allow: /
 User-agent: ChatGPT-User

@@ -1,42 +1,18 @@
-#!/usr/bin/env node
-/**
- * Generate Open Graph images (1200x630) for tannerwj.com.
- *
- * Renders an HTML template in headless Chromium and screenshots it:
- *   public/og.png          — site-wide default
- *   public/og/links.png    — the /links page
- *   public/og/<slug>.png   — one per referral link (for /s/<slug> share pages)
- *
- * Re-run after editing src/data/links.ts:  node scripts/generate-og.mjs
- * Needs the repo's devDeps installed plus a Chromium binary
- * (CHROME_PATH env or /opt/meta-chromium/chrome).
- */
-import { chromium } from "playwright-core";
-import { mkdirSync, writeFileSync } from "node:fs";
-import { dirname, join } from "node:path";
-import { fileURLToPath, pathToFileURL } from "node:url";
+import { mkdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { chromium } from "playwright";
+import { linkGroups, linkSlug } from "../src/data/links.ts";
 
-const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const fontDir = join(root, "node_modules", "@fontsource-variable");
-const grotesk = pathToFileURL(join(fontDir, "space-grotesk", "files", "space-grotesk-latin-wght-normal.woff2")).href;
-const mono = pathToFileURL(join(fontDir, "jetbrains-mono", "files", "jetbrains-mono-latin-wght-normal.woff2")).href;
+const root = join(import.meta.dirname, "..");
+const items = linkGroups.flatMap(({ items }) => items);
 
-// Mirror of linkSlug() in src/data/links.ts — keep in sync.
-const linkSlug = (name) =>
-  name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
-
-// Read the link catalog straight from the TS source (simple, data is literal).
-// Decode JS string escapes (e.g. \u2192) the way the TS compiler would.
-const decode = (s) =>
-  s.replace(/\\u([0-9a-fA-F]{4})/g, (_, h) => String.fromCharCode(parseInt(h, 16)))
-   .replace(/\\n/g, "\n").replace(/\\"/g, '"').replace(/\\\\/g, "\\");
-const src = await import("node:fs").then((fs) => fs.readFileSync(join(root, "src/data/links.ts"), "utf8"));
-const items = [];
-for (const m of src.matchAll(/name:\s*"([^"]+)",\s*\n\s*url:\s*"[^"]+",\s*\n\s*blurb:\s*\n?\s*"([^"]+)"(?:,\s*\n\s*perk:\s*"([^"]+)")?/g)) {
-  items.push({ name: decode(m[1]), blurb: decode(m[2]), perk: m[3] ? decode(m[3]) : "" });
+function font(name) {
+  const file = join(root, "node_modules", "@fontsource-variable", name, "files", `${name}-latin-wght-normal.woff2`);
+  return `data:font/woff2;base64,${readFileSync(file, "base64")}`;
 }
-if (items.length === 0) throw new Error("No link items parsed from links.ts");
 
+const grotesk = font("space-grotesk");
+const mono = font("jetbrains-mono");
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
 function page({ kicker, title, titleSize = 118, perk = "", blurb = "", footer }) {
@@ -56,7 +32,6 @@ function page({ kicker, title, titleSize = 118, perk = "", blurb = "", footer })
     .kicker b { color: #a2a2ac; font-weight: 500; }
     .mid { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 30px; }
     h1 { font-size: ${titleSize}px; font-weight: 650; letter-spacing: -0.03em; line-height: 1.02; }
-    h1 .dim { color: #6d6d78; }
     .perk {
       align-self: flex-start; font-family: "JetBrains Mono", monospace; font-size: 31px;
       color: #9aa7ff; background: rgba(77,99,246,.12);
@@ -113,16 +88,18 @@ const jobs = [
 
 mkdirSync(join(root, "public", "og"), { recursive: true });
 const browser = await chromium.launch({
-  executablePath: process.env.CHROME_PATH || "/opt/meta-chromium/chrome",
-  args: ["--no-sandbox", "--disable-gpu", "--force-color-profile=srgb"],
+  executablePath: process.env.CHROME_PATH || undefined,
+  args: ["--force-color-profile=srgb"],
 });
-const pg = await browser.newPage({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1 });
-for (const job of jobs) {
-  writeFileSync("/tmp/og-template.html", job.html);
-  await pg.goto("file:///tmp/og-template.html", { waitUntil: "networkidle" });
-  await pg.evaluate(() => document.fonts.ready);
-  await pg.screenshot({ path: job.out });
-  console.log("wrote", job.out.replace(root, "."));
+
+try {
+  const pg = await browser.newPage({ viewport: { width: 1200, height: 630 } });
+  for (const job of jobs) {
+    await pg.setContent(job.html);
+    await pg.evaluate(() => document.fonts.ready);
+    await pg.screenshot({ path: job.out });
+  }
+  console.log(`Generated ${jobs.length} share images.`);
+} finally {
+  await browser.close();
 }
-await browser.close();
-console.log(`Done: ${jobs.length} images (${items.length} links).`);

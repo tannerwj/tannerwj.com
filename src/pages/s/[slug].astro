@@ -3,10 +3,6 @@ import { existsSync } from "node:fs";
 import { linkGroups, linkSlug, type LinkItem } from "../../data/links";
 import { site } from "../../data/site";
 
-// Share pages: one per referral link, generated from the link catalog.
-// Preview scrapers (iMessage, X, Slack) never see #fragments, so each link
-// gets a real URL — /s/<slug> — carrying its own OG title, description, and
-// image. Humans are bounced straight to the row on /links.
 export function getStaticPaths() {
   return linkGroups.flatMap((group) =>
     group.items.map((item) => {

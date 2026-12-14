@@ -2,6 +2,7 @@
 import { ClientRouter } from "astro:transitions";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
+import { socials } from "../data/links";
 import { site } from "../data/site";
 import "../styles/global.css";
 import "@fontsource-variable/space-grotesk";
@@ -26,7 +27,7 @@ const {
 } = Astro.props;
 
 const canonical = new URL(path, site.url).href;
-const og = ogImage.startsWith("http") ? ogImage : new URL(ogImage, site.url).href;
+const og = new URL(ogImage, site.url).href;
 
 const personSchema = {
   "@context": "https://schema.org",
@@ -35,11 +36,7 @@ const personSchema = {
   url: site.url,
   jobTitle: site.role,
   address: { "@type": "PostalAddress", addressRegion: "UT", addressCountry: "US" },
-  sameAs: [
-    "https://github.com/tannerwj",
-    "https://x.com/tannerwj",
-    "https://www.linkedin.com/in/tannerwj/",
-  ],
+  sameAs: socials.map(({ url }) => url),
 };
 ---
 
@@ -57,7 +54,7 @@ const personSchema = {
     <link rel="apple-touch-icon" href="/favicon.svg" />
 
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="tannerwj.com" />
+    <meta property="og:site_name" content={site.domain} />
     <meta property="og:title" content={ogTitle ?? title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
@@ -74,15 +71,11 @@ const personSchema = {
     <script type="application/ld+json" set:html={JSON.stringify(personSchema)} />
 
     <script is:inline>
-      // Theme: the header picker is the only switch. The choice is stored in
-      // localStorage (default dark) and re-applied after every ClientRouter
-      // swap, because the swap copies the fresh page's <html data-theme="dark">
-      // over the live document. Runs before first paint — no flash.
       function applySavedTheme() {
         try {
           var saved = localStorage.getItem("tj-theme");
           document.documentElement.setAttribute("data-theme", saved === "light" ? "light" : "dark");
-        } catch (e) {
+        } catch {
           document.documentElement.setAttribute("data-theme", "dark");
         }
       }
@@ -100,9 +93,7 @@ const personSchema = {
     <Footer />
 
     <script>
-      // Runs on initial load and after every ClientRouter navigation.
       function init() {
-        // Scroll reveals
         const els = document.querySelectorAll(".reveal:not(.in)");
         if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
           const io = new IntersectionObserver(
@@ -121,20 +112,18 @@ const personSchema = {
           els.forEach((el) => el.classList.add("in"));
         }
 
-        // Theme toggle — instant, no reload
-        document.querySelectorAll(".theme-toggle").forEach((btn) => {
+        document.querySelectorAll<HTMLButtonElement>(".theme-toggle").forEach((btn) => {
           if (btn.dataset.bound) return;
           btn.dataset.bound = "1";
           btn.addEventListener("click", () => {
             const html = document.documentElement;
             const next = html.getAttribute("data-theme") === "light" ? "dark" : "light";
             html.setAttribute("data-theme", next);
-            try { localStorage.setItem("tj-theme", next); } catch (e) {}
+            try { localStorage.setItem("tj-theme", next); } catch {}
           });
         });
 
-        // Mobile menu
-        const toggle = document.querySelector(".mobile-nav-toggle");
+        const toggle = document.querySelector<HTMLButtonElement>(".mobile-nav-toggle");
         const menu = document.querySelector(".mobile-menu");
         if (toggle && menu && !toggle.dataset.bound) {
           toggle.dataset.bound = "1";
@@ -144,12 +133,11 @@ const personSchema = {
           });
         }
 
-        // Project filters
-        document.querySelectorAll(".filters").forEach((bar) => {
+        document.querySelectorAll<HTMLElement>(".filters").forEach((bar) => {
           if (bar.dataset.bound) return;
           bar.dataset.bound = "1";
           const buttons = Array.from(bar.querySelectorAll(".filter"));
-          const cards = Array.from(document.querySelectorAll("[data-category]"));
+          const cards = Array.from(document.querySelectorAll<HTMLElement>("[data-category]"));
           const count = document.querySelector(".filter-count");
           buttons.forEach((btn) => {
             btn.addEventListener("click", () => {
@@ -167,7 +155,6 @@ const personSchema = {
           });
         });
 
-        // Footer year
         document.querySelectorAll(".js-year").forEach((el) => {
           el.textContent = String(new Date().getFullYear());
         });

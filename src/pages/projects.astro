@@ -35,13 +35,9 @@ import { projects, CATEGORIES } from "../data/projects";
     </div>
 
     <div class="grid" style="padding-bottom: 4rem">
-      {projects.map((p, i) => (
-        <ProjectCard project={p} span="" reveal={false} />
+      {projects.map((p) => (
+        <ProjectCard project={p} />
       ))}
     </div>
   </div>
 </Base>
-
-<style>
-  .grid .card { grid-column: auto; }
-</style>

@@ -1,21 +1,8 @@
-#!/usr/bin/env node
-/**
- * Minimal static server for dist/ that mimics Cloudflare Pages closely
- * enough for the e2e API checks: directory index files, 404.html fallback,
- * the global headers from public/_headers on every response, and the
- * exact-match rules from public/_redirects (splats/placeholders ignored).
- *
- * Used by scripts/check-e2e.mjs. PORT env or 4321.
- */
 import { createServer } from "node:http";
 import { existsSync, readFileSync, statSync } from "node:fs";
 import { extname, join, normalize } from "node:path";
-import { dirname } from "node:path";
-import { fileURLToPath } from "node:url";
 
-const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const dist = join(root, "dist");
-const port = Number(process.env.PORT || 4321);
+const dist = join(import.meta.dirname, "..", "dist");
 
 const TYPES = {
   ".html": "text/html; charset=utf-8",
@@ -34,41 +21,24 @@ const TYPES = {
   ".woff2": "font/woff2",
 };
 
-// Parse the /* block of public/_headers into a header map.
-function globalHeaders() {
-  const headers = {};
-  try {
-    const lines = readFileSync(join(root, "public", "_headers"), "utf8").split("\n");
-    let inBlock = false;
-    for (const line of lines) {
-      if (line.trim() === "/*") { inBlock = true; continue; }
-      if (inBlock) {
-        if (!line.startsWith(" ") && line.trim() !== "") break;
-        const m = line.trim().match(/^([^:]+):\s*(.*)$/);
-        if (m) headers[m[1]] = m[2];
-      }
-    }
-  } catch { /* no _headers file — serve without extras */ }
-  return headers;
+const headers = {};
+let globalRule = false;
+for (const line of readFileSync(join(dist, "_headers"), "utf8").split("\n")) {
+  if (!line.trim() || line.trimStart().startsWith("#")) continue;
+  if (!line.startsWith(" ")) {
+    globalRule = line.trim() === "/*";
+    continue;
+  }
+  const match = line.trim().match(/^([^:]+):\s*(.*)$/);
+  if (globalRule && match) headers[match[1]] = match[2];
 }
-const HEADERS = globalHeaders();
 
-// Parse exact-match rules from public/_redirects: "/from /to 301".
-function redirects() {
-  const rules = new Map();
-  try {
-    for (const line of readFileSync(join(root, "public", "_redirects"), "utf8").split("\n")) {
-      const t = line.trim();
-      if (!t || t.startsWith("#")) continue;
-      const [from, to, status] = t.split(/\s+/);
-      if (from && to && !from.includes("*") && !from.includes(":")) {
-        rules.set(from, { to, status: Number(status) || 301 });
-      }
-    }
-  } catch { /* no _redirects file */ }
-  return rules;
+const redirects = new Map();
+for (const line of readFileSync(join(dist, "_redirects"), "utf8").split("\n")) {
+  const [from, to, status] = line.trim().split(/\s+/);
+  if (!to || from.startsWith("#") || /[*:]/.test(from)) continue;
+  redirects.set(from, { to, status: Number(status) || 301 });
 }
-const REDIRECTS = redirects();
 
 function resolveFile(pathname) {
   const clean = normalize(decodeURIComponent(pathname)).replace(/^(\.\.[/\\])+/, "");
@@ -79,10 +49,10 @@ function resolveFile(pathname) {
   return null;
 }
 
-createServer((req, res) => {
+export const server = createServer((req, res) => {
   const url = new URL(req.url || "/", "http://localhost");
-  for (const [k, v] of Object.entries(HEADERS)) res.setHeader(k, v);
-  const rule = REDIRECTS.get(url.pathname);
+  for (const [k, v] of Object.entries(headers)) res.setHeader(k, v);
+  const rule = redirects.get(url.pathname);
   if (rule) {
     res.statusCode = rule.status;
     res.setHeader("Location", rule.to);
@@ -99,6 +69,11 @@ createServer((req, res) => {
     const notFound = join(dist, "404.html");
     res.end(existsSync(notFound) ? readFileSync(notFound) : "not found");
   }
-}).listen(port, "127.0.0.1", () => {
-  console.log(`preview-server: http://127.0.0.1:${port} (dist/)`);
 });
+
+if (import.meta.main) {
+  const port = Number(process.env.PORT || 4321);
+  server.listen(port, "127.0.0.1", () => {
+    console.log(`Preview at http://127.0.0.1:${server.address().port}`);
+  });
+}

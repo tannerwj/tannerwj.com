@@ -6,7 +6,6 @@ export default defineConfig({
   output: "static",
   integrations: [
     sitemap({
-      // /s/<slug> pages are noindex share stubs — keep them out of the sitemap.
       filter: (page) => !new URL(page).pathname.startsWith("/s/"),
     }),
   ],

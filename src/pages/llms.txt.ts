@@ -1,18 +1,13 @@
 import type { APIRoute } from "astro";
-import { projects, type Project } from "../data/projects";
-
-/**
- * Generated /llms.txt — derived from src/data/projects.ts at build time,
- * so adding a project to the catalog updates the agent-facing file too.
- */
+import { socials } from "../data/links";
+import { featuredProjects, projects, type Project } from "../data/projects";
 
 const oneLine = (p: Project) => {
-  const first = p.description.split(/(?<=[.!?])\s/)[0] ?? p.description;
+  const first = p.description.split(/(?<=[.!?])\s/)[0];
   return `- **${p.name}** — ${p.url} — ${first}`;
 };
 
 export const GET: APIRoute = () => {
-  const featured = projects.filter((p) => p.featured);
   const clients = projects.filter((p) => p.category === "client");
   const more = projects.filter((p) => !p.featured && p.category !== "client");
 
@@ -38,7 +33,7 @@ export const GET: APIRoute = () => {
     "",
     "### Flagships",
     "",
-    ...featured.map(oneLine),
+    ...featuredProjects.map(oneLine),
     "",
     "### More",
     "",
@@ -50,9 +45,7 @@ export const GET: APIRoute = () => {
     "",
     "## Contact / socials",
     "",
-    "- GitHub: https://github.com/tannerwj",
-    "- X: https://x.com/tannerwj",
-    "- LinkedIn: https://www.linkedin.com/in/tannerwj/",
+    ...socials.map(({ name, url }) => `- ${name}: ${url}`),
     "",
   ];
 

@@ -1,13 +1,6 @@
----
-// Interactive terminal easter egg. Type `help`.
----
-
 <div class="terminal reveal" id="tj-terminal">
   <div class="terminal-bar" aria-hidden="true">
     <span class="t-dot"></span><span class="t-dot"></span><span class="t-dot"></span>
-    <!-- Title text is set via JS (initTerminal) so Cloudflare's email
-         obfuscation doesn't rewrite this decorative string into a
-         /cdn-cgi/l/email-protection link. -->
     <span class="t-title" id="term-title"></span>
   </div>
   <div class="terminal-body" id="term-body" role="log" aria-label="Interactive terminal">
@@ -33,16 +26,14 @@
   function initTerminal() {
     const root = document.getElementById("tj-terminal");
     const body = document.getElementById("term-body");
-    const input = document.getElementById("term-input");
+    const input = document.querySelector<HTMLInputElement>("#term-input");
     if (!root || !body || !input || root.dataset.bound) return;
     root.dataset.bound = "1";
 
-    // Decorative window title. Set from JS (split string) so Cloudflare's
-    // email obfuscation leaves the static HTML alone.
     const title = document.getElementById("term-title");
     if (title) title.textContent = "tanner@" + "tannerwj.com — zsh";
 
-    const responses = {
+    const responses: Record<string, string[]> = {
       help: [
         "commands: whoami · projects · now · theme · links · clear",
         "easter eggs: 0",
@@ -59,17 +50,16 @@
       hello: ["hey. 👋"],
     };
 
-    function print(lines) {
+    function print(lines: string[]) {
       for (const text of lines) {
         const p = document.createElement("p");
         p.className = "line";
         p.textContent = text;
         body.insertBefore(p, body.querySelector(".terminal-input-row"));
       }
-      body.scrollTop = body.scrollHeight;
     }
 
-    function run(cmd) {
+    function run(cmd: string) {
       const clean = cmd.trim().toLowerCase();
       const echo = document.createElement("p");
       echo.className = "line";
@@ -85,11 +75,9 @@
       } else if (clean === "theme") {
         document.querySelector(".theme-toggle")?.dispatchEvent(new Event("click"));
         print(responses.theme);
-      } else if (clean === "") {
-        // nothing
-      } else if (responses[clean]) {
+      } else if (Object.hasOwn(responses, clean)) {
         print(responses[clean]);
-      } else {
+      } else if (clean) {
         print([`command not found: ${clean} — try 'help'`]);
       }
       body.scrollTop = body.scrollHeight;
