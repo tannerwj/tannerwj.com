@@ -2,7 +2,7 @@
 import { nav } from "../data/site";
 import Icon from "./Icon.astro";
 const pages = [{ href: "/", label: "Home" }, ...nav];
-const path = Astro.url.pathname.replace(/\/$/, "") || "/";
+const path = Astro.url.pathname.replace(/\/?$/, "/");
 ---
 
 <header class="site-header">
@@ -42,7 +42,7 @@ const path = Astro.url.pathname.replace(/\/$/, "") || "/";
   </div>
   <nav class="mobile-menu wrap" id="mobile" aria-label="Mobile">
     {pages.map(({ href, label }) => (
-      <a href={href} aria-label={href} aria-current={path === href ? "page" : undefined}>
+      <a href={href} aria-current={path === href ? "page" : undefined}>
         {label}
         <Icon name="next" />
       </a>

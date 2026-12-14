@@ -1,12 +1,12 @@
 import { describe, expect, test } from 'e2e';
 import { projects } from '../../src/data/projects';
-import { BASE_URL } from './support/base-url';
+import { BASE_URL, SHARE_ORIGIN } from './support/base-url';
 
 const PAGES = [
   { path: '/', title: 'Tanner Johnson — Principal Engineer', og: 'og.png' },
-  { path: '/projects', title: 'Projects — Tanner Johnson', og: 'og.png' },
-  { path: '/about', title: 'About — Tanner Johnson', og: 'og.png' },
-  { path: '/links', title: 'Links', og: 'og/links.png' },
+  { path: '/projects/', title: 'Projects — Tanner Johnson', og: 'og.png' },
+  { path: '/about/', title: 'About — Tanner Johnson', og: 'og.png' },
+  { path: '/links/', title: 'Links', og: 'og/links.png' },
 ];
 
 describe('meta', { platforms: ['node'] }, () => {
@@ -19,9 +19,9 @@ describe('meta', { platforms: ['node'] }, () => {
       expect(html).toContain('name="description"');
       expect(html).toContain(`<link rel="canonical" href="https://tannerwj.com${path}"`);
       expect(html).toContain('property="og:title"');
-      expect(html).toContain(`property="og:image" content="https://tannerwj.com/${og}"`);
+      expect(html).toContain(`property="og:image" content="${SHARE_ORIGIN}/${og}"`);
       expect(html).not.toMatch(/lorem\s*ipsum|ward clerk|todo:|fixme/i);
-      if (path === '/about') {
+      if (path === '/about/') {
         expect(html).toMatch(/utah/i);
         expect(html).not.toMatch(/provo|springville|84606/i);
       }
@@ -30,6 +30,11 @@ describe('meta', { platforms: ['node'] }, () => {
 
   test('security headers are served', async () => {
     const res = await fetch(new URL('/', BASE_URL));
+    if (SHARE_ORIGIN === 'https://beta.tannerwj.com') {
+      expect(res.headers.get('x-robots-tag')).toBe('noindex, nofollow');
+    } else {
+      expect(res.headers.get('x-robots-tag') ?? '').not.toContain('noindex');
+    }
     expect(res.headers.get('x-frame-options')).toBe('DENY');
     expect(res.headers.get('x-content-type-options')).toBe('nosniff');
     expect(res.headers.get('referrer-policy')).toBe('strict-origin-when-cross-origin');
@@ -43,7 +48,7 @@ describe('meta', { platforms: ['node'] }, () => {
     expect(sitemap).toContain('sitemap-0.xml');
     const urls = await (await fetch(new URL('/sitemap-0.xml', BASE_URL))).text();
     for (const { path } of PAGES) {
-      expect(urls).toContain(`https://tannerwj.com${path === '/' ? '/' : path + '/'}`);
+      expect(urls).toContain(`https://tannerwj.com${path}`);
     }
   });
 

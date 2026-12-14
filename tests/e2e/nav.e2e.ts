@@ -7,7 +7,7 @@ test('primary navigation loads each section and marks the current page', { platf
   for (const label of ['Projects', 'About', 'Links']) {
     const link = nav.getByRole('link', label);
     await link.tap();
-    await expect(browser).toHaveURL(`/${label.toLowerCase()}`);
+    await expect(browser).toHaveURL(`/${label.toLowerCase()}/`);
     await expect(link).toHaveAttribute('aria-current', 'page');
     await expect(screen.getByRole('heading', { level: 1 })).toHaveText(`${label}.`);
   }
@@ -23,7 +23,7 @@ test('footer opens the project directory', { platforms: ['web'] }, async ({ app,
   await app.open('/');
   const footer = screen.getByRole('contentinfo');
   await footer.getByRole('link', '/projects').tap();
-  await expect(browser).toHaveURL('/projects');
+  await expect(browser).toHaveURL('/projects/');
 });
 
 test('mobile menu opens and its links work', { platforms: ['web'] }, async ({ app, screen, browser }) => {
@@ -38,8 +38,8 @@ test('mobile menu opens and its links work', { platforms: ['web'] }, async ({ ap
   await expect(menu).toBeVisible();
   await expect(screen.getByRole('button', 'Close menu')).toHaveAttribute('aria-expanded', 'true');
 
-  await menu.getByRole('link', '/links').tap();
-  await expect(browser).toHaveURL('/links');
+  await menu.getByRole('link', 'Links').tap();
+  await expect(browser).toHaveURL('/links/');
 });
 
 test('search can navigate by keyboard and find projects on the next page', { platforms: ['web'] }, async ({ app, screen, browser }) => {
@@ -49,7 +49,7 @@ test('search can navigate by keyboard and find projects on the next page', { pla
   await open.tap();
   await search.press('ArrowDown');
   await search.press('Enter');
-  await expect(browser).toHaveURL('/projects');
+  await expect(browser).toHaveURL('/projects/');
   await open.tap();
   await search.fill('edge mail');
   await expect(screen.getByRole('dialog').getByRole('link', /Edge Mail/)).toHaveAttribute('href', 'https://github.com/tannerwj/edge-mail');

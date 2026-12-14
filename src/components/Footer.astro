@@ -11,7 +11,7 @@ import Icon from "./Icon.astro";
     </span>
     <nav aria-label="Footer">
       {nav.map(({ href }) => (
-        <a href={href}>{href}</a>
+        <a href={href}>{href.slice(0,-1)}</a>
       ))}
     </nav>
     <div class="socials">

@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'e2e';
 import { linkGroups, linkSlug } from '../../src/data/links';
-import { BASE_URL } from './support/base-url';
+import { BASE_URL, SHARE_ORIGIN } from './support/base-url';
 
 describe('crawl', { platforms: ['node'] }, () => {
   test('internal links and assets resolve within size budgets', async () => {
@@ -32,14 +32,16 @@ describe('crawl', { platforms: ['node'] }, () => {
       const slug = linkSlug(item.name);
       expect(new URL(item.url).protocol, item.name).toBe('https:');
       expect(links).toContain(`id="link-${slug}"`);
-      expect(links).toContain(`data-share="https://tannerwj.com/s/${slug}"`);
-      const res = await fetch(new URL(`/s/${slug}`, BASE_URL));
+      expect(links).toContain(`data-share="${SHARE_ORIGIN}/s/${slug}/"`);
+      const res = await fetch(new URL(`/s/${slug}/`, BASE_URL));
       expect(res.status, slug).toBe(200);
       const html = await res.text();
-      expect(html).toContain(`/links#link-${slug}`);
-      const image = html.match(/property="og:image" content="https:\/\/tannerwj\.com(\/og\/[^"]+)"/)?.[1];
+      expect(html).toContain(`/links/#link-${slug}`);
+      const og = new URL(html.match(/property="og:image" content="([^"]+)"/)?.[1] ?? '');
+      expect(og.origin).toBe(SHARE_ORIGIN);
+      const image = og.pathname;
       expect([`/og/${slug}.png`, '/og/links.png'], item.name).toContain(image);
-      const preview = await fetch(new URL(image!, BASE_URL), { method: 'HEAD' });
+      const preview = await fetch(new URL(image, BASE_URL), { method: 'HEAD' });
       expect(preview.status, image).toBe(200);
       expect(preview.headers.get('content-type')).toContain('image/png');
     }

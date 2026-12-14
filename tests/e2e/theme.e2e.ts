@@ -10,7 +10,7 @@ test('theme persists through navigation and reloads', { platforms: ['web'] }, as
   await toggle.tap();
   await expect(html).toHaveAttribute('data-theme', 'light');
   await screen.getByRole('navigation', 'Primary').getByRole('link', 'About').tap();
-  await expect(browser).toHaveURL('/about');
+  await expect(browser).toHaveURL('/about/');
   await expect(html).toHaveAttribute('data-theme', 'light');
   await browser.reload();
   await expect(html).toHaveAttribute('data-theme', 'light');

@@ -10,7 +10,7 @@ const entries = [
   ...linkGroups.flatMap((g) =>
     g.items.map((i) => ({
       name: i.name,
-      url: "/links#link-" + linkSlug(i.name),
+      url: "/links/#link-" + linkSlug(i.name),
       type: "Link",
       keywords: g.title,
     })),

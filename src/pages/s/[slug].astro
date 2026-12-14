@@ -25,8 +25,8 @@ interface Props {
 }
 
 const { item, slug, ogImage } = Astro.props;
-const target = `/links#link-${slug}`;
-const shareUrl = `${shareOrigin}/s/${slug}`;
+const target = `/links/#link-${slug}`;
+const shareUrl = `${shareOrigin}/s/${slug}/`;
 const imageUrl = new URL(ogImage, shareOrigin).href;
 const ogTitleText = `${item.name} — Tanner Johnson recommends`;
 const ogDescription = item.perk ? `${item.perk}. ${item.blurb}` : item.blurb;
@@ -40,7 +40,7 @@ const ogDescription = item.perk ? `${item.perk}. ${item.blurb}` : item.blurb;
     <title>{ogTitleText}</title>
     <meta name="description" content={ogDescription} />
     <meta name="robots" content="noindex, nofollow" />
-    <link rel="canonical" href={`${site.url}/links`} />
+    <link rel="canonical" href={`${site.url}/links/`} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
     <meta property="og:type" content="website" />
@@ -63,10 +63,10 @@ const ogDescription = item.perk ? `${item.perk}. ${item.blurb}` : item.blurb;
     </script>
   </head>
   <body
-    style="background:#0c0c0e;color:#f2f0ea;font-family:system-ui,sans-serif;display:grid;place-items:center;min-height:100vh;margin:0"
+    style="background:#080c11;color:#f2f6f5;font-family:system-ui,sans-serif;display:grid;place-items:center;min-height:100vh;margin:0"
   >
     <p>
-      Taking you to <a href={target} style="color:#9aa7ff">{item.name} on Tanner's links page</a>…
+      Taking you to <a href={target} style="color:#88f5db">{item.name} on Tanner's links page</a>…
     </p>
   </body>
 </html>

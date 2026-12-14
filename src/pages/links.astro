@@ -7,7 +7,7 @@ import { shareOrigin } from "../data/site";
 <Base
   title="Links"
   description="Tanner Johnson's link-in-bio — referral links and services he actually recommends, most with a perk for you too."
-  path="/links"
+  path="/links/"
   ogImage="/og/links.png"
   ogTitle="Tanner's Links — stuff I actually recommend"
 >
@@ -31,7 +31,7 @@ import { shareOrigin } from "../data/site";
         {group.items.map((item) => {
           const slug = linkSlug(item.name);
           const anchor = `link-${slug}`;
-          const share = `${shareOrigin}/s/${slug}`;
+          const share = `${shareOrigin}/s/${slug}/`;
           return (
             <div class="link-row" id={anchor}>
               <a class="link-main" href={item.url} target="_blank" rel="noopener sponsored">

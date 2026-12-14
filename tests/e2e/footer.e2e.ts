@@ -8,7 +8,7 @@ test('footer shows site navigation and current year', { platforms: ['web'] }, as
   const footer = screen.getByRole('contentinfo');
 
   for (const { href } of nav) {
-    await expect(footer.getByRole('link', href)).toHaveAttribute('href', href);
+    await expect(footer.getByRole('link', href.slice(0, -1))).toHaveAttribute('href', href);
   }
   const year = String(new Date().getFullYear());
   await expect(footer.getByText(new RegExp(`©.*${year} Tanner Johnson`))).toBeVisible();
