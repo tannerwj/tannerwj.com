@@ -23,7 +23,7 @@ for (const vp of viewports) {
 
     const aligned = await browser.evaluate(() => {
       const left = document.querySelector('.brand')!.getBoundingClientRect().left;
-      return left > 0 && ['.hero h1', '.bento'].every(
+      return left > 0 && ['.hero-copy', '.bento'].every(
         (selector) => Math.abs(document.querySelector(selector)!.getBoundingClientRect().left - left) < 1,
       );
     });

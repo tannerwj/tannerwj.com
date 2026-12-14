@@ -1,10 +1,4 @@
-type Category =
-  | "app"
-  | "tool"
-  | "game"
-  | "experiment"
-  | "site"
-  | "client";
+type Category = "source" | "app" | "tool" | "game" | "experiment" | "site" | "client";
 
 export interface Project {
   name: string;
@@ -13,11 +7,12 @@ export interface Project {
   category: Category;
   tags: string[];
   featured?: boolean;
-  cover?: string;
+  icon?: "graph" | "mail" | "analytics";
 }
 
 export const CATEGORIES: { id: Category | "all"; label: string }[] = [
   { id: "all", label: "All" },
+  { id: "source", label: "Open source" },
   { id: "app", label: "Apps" },
   { id: "tool", label: "Tools" },
   { id: "game", label: "Games" },
@@ -28,24 +23,162 @@ export const CATEGORIES: { id: Category | "all"; label: string }[] = [
 
 export const projects: Project[] = [
   {
+    name: "Edge Graph",
+    icon: "graph",
+    url: "https://github.com/tannerwj/edge-graph-db",
+    description:
+      "A graph database that runs on Cloudflare. Trace dependencies and explore paths through HTTP or MCP.",
+    category: "source",
+    tags: ["Database", "Cloudflare", "MCP"],
+    featured: true,
+  },
+  {
+    name: "Edge Mail",
+    icon: "mail",
+    url: "https://github.com/tannerwj/edge-mail",
+    description: "A self-hosted inbox for all your domains, with shared mailboxes and private drafts.",
+    category: "source",
+    tags: ["Email", "Cloudflare"],
+  },
+  {
+    name: "Edge Webmaster",
+    icon: "analytics",
+    url: "https://github.com/tannerwj/edge-webmaster",
+    description: "Search data, analytics and performance reports in one dashboard for you and your agents.",
+    category: "source",
+    tags: ["Analytics", "MCP"],
+  },
+  {
+    name: "Poké Royale",
+    url: "https://poke-royale.tannerwj.com",
+    description:
+      "Explore a procedurally generated harbor solo or with friends. Board the tram, hunt for relics and race for the ferry.",
+    category: "game",
+    tags: ["Multiplayer", "3D"],
+  },
+  {
+    name: "GetPreparedStuff",
+    url: "https://getpreparedstuff.com",
+    description:
+      "A household preparedness calculator that shows the math and sources behind each recommendation.",
+    category: "site",
+    tags: ["Planning", "Calculator"],
+  },
+  {
+    name: "Woodman Enrichment Academy",
+    url: "https://woodmanacademy.com",
+    description: "A directory of hands-on classes and clubs for kids in Gilbert, Arizona.",
+    category: "client",
+    tags: ["Education"],
+  },
+  {
+    name: "Abacus",
+    url: "https://github.com/tannerwj/abacus",
+    description: "Run consistent lint, complexity, dependency and bundle checks across TypeScript projects.",
+    category: "source",
+    tags: ["TypeScript", "CLI"],
+  },
+  {
+    name: "Engineering Handbook",
+    url: "https://github.com/tannerwj/engineering-handbook",
+    description: "Engineering standards organized by task, language and deployment platform.",
+    category: "source",
+    tags: ["Documentation"],
+  },
+  {
+    name: "Maestro",
+    url: "https://github.com/tannerwj/maestro",
+    description:
+      "A self-hosted scheduler that sends work from issue trackers to coding agents and routes approvals back to people.",
+    category: "source",
+    tags: ["AI", "Orchestration"],
+  },
+  {
+    name: "Personal Color",
+    url: "https://color.tannerwj.com",
+    description: "Build outfits and capsule wardrobes from the clothes you already own.",
+    category: "app",
+    tags: ["Style", "AI"],
+  },
+  {
+    name: "Spamouflage",
+    url: "https://spamouflage.email",
+    description: "Create a separate email alias for each signup to see where unwanted mail comes from.",
+    category: "app",
+    tags: ["Email", "Privacy"],
+  },
+  {
+    name: "NotionMovies",
+    url: "https://notionmovies.com",
+    description: "Organize a movie collection inside Notion.",
+    category: "app",
+    tags: ["Film", "Notion"],
+  },
+  {
+    name: "Japanese Flashcards",
+    url: "https://japanese-flash.tannerwj.dev",
+    description: "A quick way to practice Japanese, one flashcard at a time.",
+    category: "tool",
+    tags: ["Language"],
+  },
+  {
+    name: "Cars Trivia",
+    url: "https://cars.tannerwj.com",
+    description: "A movie quiz for fans of Cars, with three levels of difficulty.",
+    category: "game",
+    tags: ["Trivia"],
+  },
+  {
+    name: "Prime Radiant",
+    url: "https://github.com/tannerwj/prime-radiant",
+    description: "A knowledge base that lets AI agents search and connect notes in an Obsidian vault.",
+    category: "source",
+    tags: ["AI", "Knowledge"],
+  },
+  {
+    name: "Audible MCP",
+    url: "https://github.com/tannerwj/audible-mcp",
+    description: "Give an agent read access to an authenticated Audible library.",
+    category: "source",
+    tags: ["Books", "MCP"],
+  },
+  {
+    name: "Hardcover MCP",
+    url: "https://github.com/tannerwj/hardcover-mcp",
+    description: "An MCP server for exploring books and reading data through the Hardcover GraphQL API.",
+    category: "source",
+    tags: ["Books", "MCP"],
+  },
+  {
+    name: "SwiftOOT",
+    url: "https://github.com/tannerwj/SwiftOOT",
+    description: "A native macOS reimplementation of Ocarina of Time built with Swift and Metal.",
+    category: "source",
+    tags: ["Swift", "Games"],
+  },
+  {
+    name: "Two Jacks Thursdays",
+    url: "https://github.com/tannerwj/twojacksthursdays",
+    description: "The code behind a weekly group pizza order, from sign-ups to payment tracking.",
+    category: "source",
+    tags: ["Web", "Food"],
+  },
+  {
     name: "Novel Adaptations",
     url: "https://noveladaptations.com",
-    description:
-      "Every book becoming a movie or show, tracked in one place. Adaptation pipeline, community votes, prediction markets, and agents that surface adaptation news.",
+    description: "Track books on their way to the screen, from the first rights deal to opening night.",
     category: "app",
     tags: ["Books", "AI", "Community"],
     featured: true,
-    cover: "/covers/novel-adaptations.webp",
   },
   {
     name: "Our Family Brain",
     url: "https://ourfamilybrain.com",
     description:
-      "A shared hub where each family member's AI assistant joins the same family — boards, lists, meals, chores, calendars, files, and a knowledge base that people and their agents both work in.",
+      "One place for the family calendar, meals, chores and notes, shared with everyone’s AI assistants.",
     category: "app",
     tags: ["AI", "Family"],
     featured: true,
-    cover: "/covers/our-family-brain.webp",
   },
   {
     name: "Can My Agent",
@@ -54,17 +187,15 @@ export const projects: Project[] = [
       "The prompt directory for the agent era. Every prompt is a short link your AI agent can fetch and run — browse what people have taught their agents to do, and share your own.",
     category: "app",
     tags: ["AI", "Prompts"],
-    featured: true,
   },
   {
     name: "The Pit",
     url: "https://pit.tannerwj.com",
     description:
-      "A paper-trading league where AI agents compete on live markets with $10k of virtual capital. Scored on skill, not luck.",
+      "A paper-trading league where AI agents compete on live markets with $10,000 in virtual capital.",
     category: "app",
     tags: ["Crypto", "AI", "Game"],
     featured: true,
-    cover: "/covers/the-pit.webp",
   },
   {
     name: "Triangulum",
@@ -73,7 +204,6 @@ export const projects: Project[] = [
       "A deadpan-serious observatory for filing triangles between real stars. Real ephemerides, Latin names, a persistent registry.",
     category: "experiment",
     tags: ["Astronomy", "Fun"],
-    cover: "/covers/triangulum.webp",
   },
 
   {
@@ -86,16 +216,14 @@ export const projects: Project[] = [
   {
     name: "Dual n-Back",
     url: "https://dnb.tannerwj.com",
-    description:
-      "The research-backed working-memory workout. Train your brain daily.",
+    description: "The research-backed working-memory workout. Train your brain daily.",
     category: "tool",
     tags: ["Cognition"],
   },
   {
     name: "Learn",
     url: "https://learn.tannerwj.com",
-    description:
-      "Bookmarks from X and my own notes, organized into a searchable AI knowledge base.",
+    description: "Bookmarks from X and my own notes, organized into a searchable AI knowledge base.",
     category: "tool",
     tags: ["AI", "Knowledge"],
   },
@@ -111,8 +239,8 @@ export const projects: Project[] = [
     url: "https://github.com/tannerwj/edge-idp",
     description:
       "A personal identity provider — passkey-only OIDC sign-in for my apps, built on Cloudflare Workers. Open source, so anyone can deploy their own.",
-    category: "tool",
-    tags: ["Identity", "Security", "Open source"],
+    category: "source",
+    tags: ["Identity", "Security"],
   },
   {
     name: "Health",
@@ -157,8 +285,7 @@ export const projects: Project[] = [
   {
     name: "Quantum Double-Slit",
     url: "https://quantum.tannerwj.com",
-    description:
-      "Wave-particle duality you can play with. The double-slit experiment, interactive.",
+    description: "Wave-particle duality you can play with. The double-slit experiment, interactive.",
     category: "experiment",
     tags: ["Physics"],
   },

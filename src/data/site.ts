@@ -15,3 +15,5 @@ export const nav = [
   { href: "/about", label: "About" },
   { href: "/links", label: "Links" },
 ];
+
+export const shareOrigin = import.meta.env?.MODE === "beta" ? "https://beta.tannerwj.com" : site.url;

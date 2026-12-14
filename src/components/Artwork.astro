@@ -1,0 +1,114 @@
+---
+const { name } = Astro.props;
+const type =
+  (
+    {
+      "Edge Graph": "graph",
+      "Novel Adaptations": "novel",
+      "Our Family Brain": "brain",
+      "The Pit": "pit",
+    } as Record<string, string>
+  )[name] ?? "graph";
+const points = Array.from({ length: 32 }, (_, i) => {
+  const a = i * 2.4,
+    r = 26 + Math.sqrt(i / 32) * 186;
+  return [300 + r * Math.cos(a) * 1.34, 155 + r * Math.sin(a) * 0.96];
+});
+---
+
+<div class:list={["art", type]} aria-hidden="true">
+  <svg viewBox="0 0 600 300" preserveAspectRatio="xMidYMid slice" width="100%" height="100%">
+    <defs>
+      <radialGradient id={type + "-orb"} cx=".26" cy=".22" r=".82">
+        <stop stop-color="#fff" />
+        <stop offset=".26" stop-color="var(--hi)" />
+        <stop offset=".67" stop-color="var(--mid)" />
+        <stop offset=".95" stop-color="var(--lo)" />
+        <stop offset="1" stop-color="var(--mid)" />
+      </radialGradient>
+      <linearGradient id={type + "-sheet"} x1="0" x2=".94" y1="0" y2=".25">
+        <stop stop-color="var(--mid)" />
+        <stop offset=".2" stop-color="var(--hi)" />
+        <stop offset=".6" stop-color="var(--mid)" />
+        <stop offset="1" stop-color="var(--lo)" />
+      </linearGradient>
+    </defs>
+    {type === "graph" && (
+      <g>
+        {points.map(([x, y], i) =>
+          points
+            .slice(i + 1)
+            .map(
+              ([u, v]) =>
+                Math.hypot(x - u, y - v) < 156 && (
+                  <line
+                    x1={x}
+                    x2={u}
+                    y1={y}
+                    y2={v}
+                    stroke="var(--hi)"
+                    stroke-opacity=".46"
+                    stroke-width=".8"
+                  />
+                ),
+            ),
+        )}
+        {points.map(([x, y], i) => (
+          <circle
+            cx={x}
+            cy={y}
+            r={i % 7 === 0 ? 19 : i % 3 === 0 ? 10 : 5}
+            fill="url(#graph-orb)"
+            stroke="var(--hi)"
+            stroke-width=".4"
+          />
+        ))}
+      </g>
+    )}
+    {type === "novel" && (
+      <g transform="translate(300 165) rotate(-12)">
+        {Array.from({ length: 33 }, (_, i) => (
+          <g transform={`rotate(${(i - 16) * 3.9} 0 118)`}>
+            <path
+              d="M0 120 Q-46 48 -19 -117 L38 -147 Q10 -30 0 120"
+              fill="url(#novel-sheet)"
+              stroke="var(--hi)"
+              stroke-width="1"
+            />
+          </g>
+        ))}
+      </g>
+    )}
+    {type === "brain" && (
+      <g transform="translate(300 150) rotate(-16)">
+        {[0, 1, 2].map((i) => (
+          <g transform={`rotate(${i * 120}) translate(0 -63)`}>
+            {Array.from({ length: 31 }, (_, n) => (
+              <ellipse
+                rx={112 - n * 1.96}
+                ry={66 + n * 0.1}
+                transform={`rotate(${n * 2})`}
+                fill="none"
+                stroke="url(#brain-sheet)"
+                stroke-width="1.7"
+              />
+            ))}
+          </g>
+        ))}
+      </g>
+    )}
+    {type === "pit" && (
+      <g transform="translate(0 180) skewY(-7)">
+        {Array.from({ length: 50 }, (_, i) => {
+          const n = 30 + 105 * (0.5 + 0.5 * Math.sin(i * 0.28 + 1)) + 27 * Math.sin(i * 6.9);
+          return (
+            <g transform={`translate(${i * 13 - 10} ${110 + 35 * Math.cos(i * 0.22)})`}>
+              <path d={`M0 0v-${n}l8 -4v${n}Z`} fill="url(#pit-sheet)" />
+              <path d={`M4 -${n}v-25`} stroke="var(--hi)" />
+            </g>
+          );
+        })}
+      </g>
+    )}
+  </svg>
+</div>

@@ -1,0 +1,134 @@
+---
+import { projects } from "../data/projects";
+import { linkGroups, linkSlug } from "../data/links";
+import { nav } from "../data/site";
+import Icon from "./Icon.astro";
+const entries = [
+  { name: "Home", url: "/", type: "Page", keywords: "" },
+  ...nav.map(({ label, href }) => ({ name: label, url: href, type: "Page", keywords: "" })),
+  ...projects.map((p) => ({ name: p.name, url: p.url, type: "Project", keywords: p.tags.join(" ") })),
+  ...linkGroups.flatMap((g) =>
+    g.items.map((i) => ({
+      name: i.name,
+      url: "/links#link-" + linkSlug(i.name),
+      type: "Link",
+      keywords: g.title,
+    })),
+  ),
+];
+---
+
+<search-palette>
+  <dialog aria-label="Search this site">
+    <div class="search-box">
+      <Icon name="search" size={21} />
+      <input
+        placeholder="Find a page, project or link"
+        aria-controls="search-results"
+        aria-label="Search site contents"
+        type="search"
+        autocomplete="off"
+      />
+      <button type="button" aria-label="Close search">
+        <Icon name="close" />
+      </button>
+    </div>
+    <div class="matches" id="search-results"></div>
+    <div class="hint mono">↑ ↓ Navigate · Enter Open · Esc Close</div>
+    <script type="application/json" set:html={JSON.stringify(entries).replaceAll("<", "\\u003c")} />
+  </dialog>
+</search-palette>
+<script>
+  import { searchFor } from "../scripts/search";
+  customElements.define(
+    "search-palette",
+    class extends HTMLElement {
+      abort?: AbortController;
+      connectedCallback() {
+        const signal = (this.abort = new AbortController()).signal;
+        const dialog = this.querySelector("dialog")!;
+        const input = dialog.querySelector("input")!;
+        const results = dialog.querySelector(".matches")!;
+        const entries: { name: string; url: string; type: string; keywords: string }[] = JSON.parse(
+          this.querySelector("script")!.textContent!,
+        );
+        let index = 0;
+        const mark = () => {
+          [...results.children].forEach((item, i) => item.setAttribute("aria-current", String(i === index)));
+          input.setAttribute("aria-activedescendant", results.children[index]?.id || "");
+          results.children[index]?.scrollIntoView({ block: "nearest" });
+        };
+        const find = () => {
+          const matches = searchFor(input.value);
+          const filtered = entries.filter((item) => matches([item.name, item.type, item.keywords].join(" ")));
+          results.replaceChildren();
+          for (const item of filtered) {
+            const a = document.createElement("a");
+            a.id = "result-" + results.childElementCount;
+            a.href = item.url;
+            if (item.type === "Project") {
+              a.target = "_blank";
+              a.rel = "noopener";
+            }
+            const type = document.createElement("small");
+            type.textContent = item.type + (a.target ? " ↗" : "");
+            a.append(item.name, type);
+            a.onclick = () => dialog.close();
+            results.append(a);
+          }
+          if (!filtered.length) results.textContent = "No matches. Try a different name or tag.";
+          index = 0;
+          mark();
+        };
+        const shortcut = document.querySelector(".finder kbd");
+        if (shortcut && !/Mac|iPhone|iPad/.test(navigator.platform)) shortcut.textContent = "Ctrl K";
+        const open = () => {
+          dialog.showModal();
+          input.value = "";
+          find();
+          input.focus();
+        };
+        document.querySelector(".finder")?.addEventListener("click", open, { signal });
+        dialog.querySelector("button")!.onclick = (e) => {
+          e.preventDefault();
+          dialog.close();
+        };
+        dialog.onclick = (e) => {
+          if (e.target === dialog) dialog.close();
+        };
+        input.oninput = find;
+        input.onkeydown = (e) => {
+          if (e.key === "Escape") {
+            e.preventDefault();
+            dialog.close();
+            return;
+          }
+          const n = results.children.length;
+          if (!n) return;
+          if (e.key === "Enter") {
+            e.preventDefault();
+            (results.children[index] as HTMLAnchorElement).click();
+          }
+          if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+            e.preventDefault();
+            index = (index + (e.key === "ArrowDown" ? 1 : -1) + n) % n;
+            mark();
+          }
+        };
+        document.addEventListener(
+          "keydown",
+          (e) => {
+            if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+              e.preventDefault();
+              dialog.open ? dialog.close() : open();
+            }
+          },
+          { signal },
+        );
+      }
+      disconnectedCallback() {
+        this.abort?.abort();
+      }
+    },
+  );
+</script>

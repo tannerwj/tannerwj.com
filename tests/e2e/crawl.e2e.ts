@@ -17,8 +17,6 @@ describe('crawl', { platforms: ['node'] }, () => {
         for (const [, ref] of html.matchAll(/(?:href|src)="(\/[^"?#]*)/g)) {
           if (!ref.startsWith('//') && !ref.startsWith('/cdn-cgi/')) paths.add(ref);
         }
-      } else if (path.startsWith('/covers/')) {
-        expect(bytes.byteLength, path).toBeLessThan(400_000);
       } else if (path.endsWith('.png')) {
         expect(bytes.byteLength, path).toBeLessThan(200_000);
       } else if (path === '/favicon.svg') {

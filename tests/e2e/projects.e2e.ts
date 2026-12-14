@@ -42,3 +42,19 @@ test('home highlights the featured projects', { platforms: ['web'] }, async ({ a
     await expect(section.getByRole('heading', project.name)).toBeVisible();
   }
 });
+
+test('filtered list URLs survive reload and reset from an empty result', { platforms: ['web'] }, async ({ app, screen, browser }) => {
+  await app.open('/projects');
+  const search = screen.getByLabel('Search projects');
+  await search.fill('graph database');
+  await screen.getByRole('button', 'Open source').tap();
+  await screen.getByRole('button', 'List view').tap();
+  await browser.reload();
+  await expect(screen.getByRole('button', 'List view')).toHaveAttribute('aria-pressed', 'true');
+  await expect(screen.getByRole('button', 'Open source')).toHaveAttribute('aria-pressed', 'true');
+  await expect(screen.getByText('1 project')).toBeVisible();
+  await expect(screen.getByRole('heading', 'Edge Graph')).toBeVisible();
+  await search.fill('no-result-test');
+  await screen.getByRole('button', 'Reset filters').tap();
+  await expect(screen.getByText(`${projects.length} projects`)).toBeVisible();
+});

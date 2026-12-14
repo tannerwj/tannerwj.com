@@ -1,7 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import { linkGroups, linkSlug } from "../data/links";
-import { site } from "../data/site";
+import { shareOrigin } from "../data/site";
 ---
 
 <Base
@@ -11,13 +11,17 @@ import { site } from "../data/site";
   ogImage="/og/links.png"
   ogTitle="Tanner's Links — stuff I actually recommend"
 >
-  <div class="wrap">
+  <div class="wrap subpage">
     <header class="page-head">
-      <span class="path">~/links</span>
-      <h1>Links</h1>
+      <span class="eyebrow">
+        <span class="beacon"></span> Recommendations
+      </span>
+      <h1>
+        Links<span>.</span>
+      </h1>
       <p class="lede">
-        Everything I actually recommend. These are referral links — in most
-        cases they come with a perk for you too.
+        Everything I actually recommend. These are referral links — in most cases they come with a perk for
+        you too.
       </p>
     </header>
 
@@ -27,14 +31,16 @@ import { site } from "../data/site";
         {group.items.map((item) => {
           const slug = linkSlug(item.name);
           const anchor = `link-${slug}`;
-          const share = `${site.url}/s/${slug}`;
+          const share = `${shareOrigin}/s/${slug}`;
           return (
             <div class="link-row" id={anchor}>
               <a class="link-main" href={item.url} target="_blank" rel="noopener sponsored">
                 <span class="link-name">{item.name}</span>
                 <span class="link-blurb">{item.blurb}</span>
                 {item.perk && <span class="perk">{item.perk}</span>}
-                <span class="go" aria-hidden="true">&rarr;</span>
+                <span class="go" aria-hidden="true">
+                  &rarr;
+                </span>
               </a>
               <button
                 class="copy-link"
@@ -43,11 +49,33 @@ import { site } from "../data/site";
                 title="Copy link to this"
                 aria-label={`Copy share link for ${item.name}`}
               >
-                <svg class="ic-link" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <svg
+                  class="ic-link"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
                   <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
                   <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
                 </svg>
-                <svg class="ic-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <svg
+                  class="ic-check"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
                   <path d="M20 6 9 17l-5-5" />
                 </svg>
               </button>
@@ -58,8 +86,7 @@ import { site } from "../data/site";
     ))}
 
     <p class="muted">
-      Some links are referral links that may earn me credit or a commission at
-      no extra cost to you.
+      Some links are referral links that may earn me credit or a commission at no extra cost to you.
     </p>
   </div>
 
@@ -84,7 +111,9 @@ import { site } from "../data/site";
               ta.select();
               ok = document.execCommand("copy");
               ta.remove();
-            } catch { return; }
+            } catch {
+              return;
+            }
           }
           if (ok) {
             btn.classList.add("done");

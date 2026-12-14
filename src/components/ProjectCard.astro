@@ -1,41 +1,24 @@
 ---
 import type { Project } from "../data/projects";
-
+import Icon from "./Icon.astro";
 interface Props {
   project: Project;
-  span?: string;
-  delay?: number;
 }
-
-const { project, span, delay } = Astro.props;
-const host = project.url.replace(/^https?:\/\//, "").replace(/\/$/, "");
+const { project: p } = Astro.props;
 ---
 
-<a
-  class:list={["card", span, { reveal: delay !== undefined }]}
-  href={project.url}
-  target="_blank"
-  rel="noopener"
-  data-category={project.category}
-  data-delay={delay}
->
-  {project.cover && (
-    <span class="cover" aria-hidden="true">
-      <img src={project.cover} alt="" loading="lazy" />
-    </span>
-  )}
-  <span class="card-body">
-    <span class="card-top">
-      <span class="tags">
-        {project.tags.slice(0, 3).map((t) => <span class="tag">{t}</span>)}
-      </span>
-      <span class="arrow" aria-hidden="true">↗</span>
-    </span>
-    <h3>{project.name}</h3>
-    <p>{project.description}</p>
-    <span class="card-url">
-      <span class="status-dot" aria-hidden="true"></span>
-      {host}
-    </span>
+<a class="card" href={p.url} target="_blank" rel="noopener" data-category={p.category}>
+  <span class="tile">
+    <Icon name={p.icon ?? p.category} size={22} />
   </span>
+  <div class="card-info">
+    <h3>{p.name}</h3>
+    <p>{p.description}</p>
+  </div>
+  <span class="tags">
+    {p.tags.map((t) => (
+      <span>{t}</span>
+    ))}
+  </span>
+  <Icon name="out" size={19} />
 </a>

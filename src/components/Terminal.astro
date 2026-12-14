@@ -1,14 +1,35 @@
-<div class="terminal reveal" id="tj-terminal">
+---
+import { featuredProjects } from "../data/projects";
+---
+
+<div
+  class="terminal"
+  id="tj-terminal"
+  data-featured={featuredProjects
+    .slice(0, 4)
+    .map((p) => p.name)
+    .join(" · ")}
+>
   <div class="terminal-bar" aria-hidden="true">
-    <span class="t-dot"></span><span class="t-dot"></span><span class="t-dot"></span>
+    <span class="t-dot"></span>
+    <span class="t-dot"></span>
+    <span class="t-dot"></span>
     <span class="t-title" id="term-title"></span>
   </div>
   <div class="terminal-body" id="term-body" role="log" aria-label="Interactive terminal">
-    <p class="line"><span class="prompt">➜</span> <span class="dim">~</span> ./hello.sh</p>
-    <p class="line">you found the console. type <span class="ok">help</span> to poke around.</p>
+    <p class="line">
+      <span class="prompt">➜</span> <span class="dim">~</span> ./hello.sh
+    </p>
+    <p class="line">
+      you found the console. type <span class="ok">help</span> to poke around.
+    </p>
     <div class="terminal-input-row">
-      <span class="prompt" aria-hidden="true">➜</span>
-      <span class="dim" aria-hidden="true">~</span>
+      <span class="prompt" aria-hidden="true">
+        ➜
+      </span>
+      <span class="dim" aria-hidden="true">
+        ~
+      </span>
       <input
         class="terminal-input"
         id="term-input"
@@ -34,15 +55,9 @@
     if (title) title.textContent = "tanner@" + "tannerwj.com — zsh";
 
     const responses: Record<string, string[]> = {
-      help: [
-        "commands: whoami · projects · now · theme · links · clear",
-        "easter eggs: 0",
-      ],
+      help: ["commands: whoami · projects · now · theme · links · clear", "try hello or sudo"],
       whoami: ["tanner johnson — principal engineer.", "utah. ships weekly."],
-      projects: [
-        "flagships: noveladaptations.com · ourfamilybrain.com · pit.tannerwj.com · health.tannerwj.com",
-        "full index → /projects",
-      ],
+      projects: ["Selected work · " + root.dataset.featured, "full index → /projects"],
       now: ["building ai-native apps. running the pit. that's the whole update."],
       links: ["friends? → /links has everything. you're welcome."],
       theme: ["theme toggled. you're welcome."],

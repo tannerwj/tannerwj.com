@@ -1,5 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#0c0c0e"/>
-  <text x="32" y="43" font-family="monospace" font-size="28" font-weight="bold" fill="#4d63f6" text-anchor="middle">TJ</text>
-  <circle cx="52" cy="12" r="4" fill="#35d07f"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 42 36"><path fill="#88f5db" d="M0 31 15 5h7L7 31zm11 0L26 5h7L18 31zm11 0 9.5-16.5L41 31h-7l-2.5-4.5L29 31z"/></svg>

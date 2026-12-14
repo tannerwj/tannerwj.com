@@ -1,36 +1,50 @@
 ---
 import { nav } from "../data/site";
-
-const pathname = Astro.url.pathname;
-const current = nav.find((item) => item.href === pathname || pathname.startsWith(item.href + "/"));
+import Icon from "./Icon.astro";
+const pages = [{ href: "/", label: "Home" }, ...nav];
+const path = Astro.url.pathname.replace(/\/$/, "") || "/";
 ---
 
 <header class="site-header">
-  <div class="header-inner">
+  <div class="wrap mast">
     <a class="brand" href="/" aria-label="tannerwj.com home">
-      <span class="dot" aria-hidden="true"></span>
-      <span>tannerwj<span class="path">.com</span></span>
+      <img src="/favicon.svg" width="37" height="32" alt="" />
+      <span>
+        tannerwj<span>.com</span>
+      </span>
     </a>
-
-    <button class="mobile-nav-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
-
     <nav class="main-nav" aria-label="Primary">
-      {nav.map((item) => (
-        <a href={item.href} aria-current={current === item ? "page" : undefined}>
-          {item.label}
+      {pages.map(({ href, label }) => (
+        <a href={href} aria-current={path === href ? "page" : undefined}>
+          {label}
         </a>
       ))}
     </nav>
-
-    <button class="theme-toggle" aria-label="Toggle light and dark theme" title="Toggle theme">
-      <span class="moon" aria-hidden="true">◐</span>
-      <span class="sun" aria-hidden="true">◑</span>
-    </button>
+    <div class="utilities">
+      <button
+        class="finder"
+        aria-label="Search site"
+        aria-haspopup="dialog"
+        title="Search projects and links"
+      >
+        <Icon name="search" />
+        <kbd>⌘ K</kbd>
+      </button>
+      <button class="theme-toggle" aria-label="Toggle light and dark theme" title="Toggle theme">
+        <Icon name="sun" size={20} />
+        <Icon name="moon" size={20} />
+      </button>
+      <button class="mobile-nav-toggle" aria-expanded="false" aria-label="Open menu" aria-controls="mobile">
+        <Icon name="menu" />
+        <Icon name="close" />
+      </button>
+    </div>
   </div>
-  <nav class="mobile-menu" aria-label="Mobile">
-    {nav.map((item) => (
-      <a href={item.href} aria-current={current === item ? "page" : undefined}>
-        {item.href}
+  <nav class="mobile-menu wrap" id="mobile" aria-label="Mobile">
+    {pages.map(({ href, label }) => (
+      <a href={href} aria-label={href} aria-current={path === href ? "page" : undefined}>
+        {label}
+        <Icon name="next" />
       </a>
     ))}
   </nav>

@@ -4,13 +4,17 @@ import Base from "../layouts/Base.astro";
 
 <Base title="404 — Tanner Johnson" description="Page not found." path="/404" noindex={true}>
   <div class="wrap" style="padding-block: 6rem; text-align: center">
-    <p class="mono reveal" style="color: var(--faint)">$ 404 — segment not found</p>
-    <h1 class="display reveal" data-delay="1" style="font-size: clamp(4rem, 14vw, 9rem)">404</h1>
-    <p class="lede reveal" data-delay="2" style="margin: 1.5rem auto">
+    <p class="mono" style="color: var(--faint)">
+      $ 404 — segment not found
+    </p>
+    <h1 style="font-size: clamp(4rem, 14vw, 9rem)">404</h1>
+    <p class="lede" style="margin: 1.5rem auto">
       This page doesn't exist. The projects do, though.
     </p>
-    <p class="reveal" data-delay="3" style="margin-top: 2rem">
-      <a class="btn btn-primary" href="/">← home</a>
+    <p style="margin-top: 2rem">
+      <a class="primary" style="margin:auto" href="/">
+        ← home
+      </a>
     </p>
   </div>
 </Base>

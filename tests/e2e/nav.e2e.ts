@@ -9,7 +9,7 @@ test('primary navigation loads each section and marks the current page', { platf
     await link.tap();
     await expect(browser).toHaveURL(`/${label.toLowerCase()}`);
     await expect(link).toHaveAttribute('aria-current', 'page');
-    await expect(screen.getByRole('heading', { level: 1 })).toHaveText(label);
+    await expect(screen.getByRole('heading', { level: 1 })).toHaveText(`${label}.`);
   }
 });
 
@@ -36,8 +36,35 @@ test('mobile menu opens and its links work', { platforms: ['web'] }, async ({ ap
 
   const menu = screen.getByRole('navigation', 'Mobile');
   await expect(menu).toBeVisible();
-  await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+  await expect(screen.getByRole('button', 'Close menu')).toHaveAttribute('aria-expanded', 'true');
 
   await menu.getByRole('link', '/links').tap();
   await expect(browser).toHaveURL('/links');
+});
+
+test('search can navigate by keyboard and find projects on the next page', { platforms: ['web'] }, async ({ app, screen, browser }) => {
+  await app.open('/');
+  const search = screen.getByLabel('Search site contents');
+  const open = screen.getByRole('button', 'Search site');
+  await open.tap();
+  await search.press('ArrowDown');
+  await search.press('Enter');
+  await expect(browser).toHaveURL('/projects');
+  await open.tap();
+  await search.fill('edge mail');
+  await expect(screen.getByRole('dialog').getByRole('link', /Edge Mail/)).toHaveAttribute('href', 'https://github.com/tannerwj/edge-mail');
+  await search.press('Escape');
+  await expect(screen.getByRole('dialog')).not.toBeVisible();
+});
+
+test('landscape controls wrap in both directions and keep motion paused', { platforms: ['web'] }, async ({ app, screen, browser }) => {
+  await app.open('/');
+  await screen.getByRole('button', 'Pause motion').tap();
+  await screen.getByRole('button', 'Previous landscape').tap();
+  await expect(screen.getByText('Salt flats')).toBeVisible();
+  await screen.getByRole('button', 'Next landscape').tap();
+  await expect(screen.getByText('Wasatch Range')).toBeVisible();
+  await expect(browser.locator('.terrain canvas')).toHaveCount(4);
+  await screen.getByRole('button', 'Play motion').tap();
+  await expect(screen.getByRole('button', 'Pause motion')).toBeVisible();
 });

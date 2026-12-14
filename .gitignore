@@ -1,8 +1,10 @@
 node_modules/
 .astro/
 dist/
+dist-beta/
 build/
 .wrangler/
+.cloudflare/
 .e2e/
 coverage/
 playwright-report/
