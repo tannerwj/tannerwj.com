@@ -1,0 +1,264 @@
+---
+import { edgeProjects } from "../data/projects";
+import Icon from "./Icon.astro";
+
+const services = [
+  { name: "Gateway", x: 200, y: 24, callers: [] },
+  { name: "Catalog", x: 100, y: 88, callers: [0] },
+  { name: "Checkout", x: 300, y: 88, callers: [0] },
+  { name: "Search", x: 100, y: 152, callers: [1] },
+  { name: "Event stream", x: 300, y: 152, callers: [2] },
+  { name: "Warehouse", x: 200, y: 216, callers: [3, 4] },
+];
+
+const routes = services.map(({ x, y, callers }) =>
+  callers
+    .map((i) => {
+      const end = services[i];
+      return `M${x} ${y} C${x} ${y - 50} ${end.x} ${end.y + 50} ${end.x} ${end.y}`;
+    })
+    .join(" "),
+);
+
+function trace(start: number) {
+  const affected = new Set([start]);
+  for (const index of affected) {
+    for (const caller of services[index].callers) affected.add(caller);
+  }
+  const path = [...affected].map((i) => routes[i]).join(" ");
+  affected.delete(start);
+  const names = [...affected].map((i) => services[i].name);
+  let result = "No other services depend on Gateway.";
+  if (names.length) result = `An outage affects ${names.join(" and ")}.`;
+  if (services[start].name === "Warehouse") {
+    result = `${names.length} services affected. Two paths lead to Gateway.`;
+  }
+  return { path, result };
+}
+---
+
+<section class="wrap" id="edge" aria-labelledby="edge-title">
+  <div class="eyebrow">
+    <Icon name="github" /> Open source
+  </div>
+  <h2 id="edge-title">The Edge projects</h2>
+  <p>
+    I like knowing where my data lives and who can use it. I built these tools so you can run each one in your
+    own Cloudflare account.
+  </p>
+  <div class="collection">
+    <div class="demo">
+      <div class="eyebrow">
+        <Icon name="graph" /> Edge Graph
+      </div>
+      <h3>What happens if a service goes down?</h3>
+      <p id="instructions">Pick a service to see what depends on it.</p>
+      <div class="network" role="radiogroup" aria-label="Unavailable service" aria-describedby="instructions">
+        <svg viewBox="0 0 400 240" preserveAspectRatio="none" aria-hidden="true">
+          <path d={routes.join(" ")} />
+        </svg>
+        {services.map(({ name, x, y }, i) => {
+          const { path, result } = trace(i);
+          const position = { left: x / 4 + "%", top: y / 2.4 + "%" };
+          return (
+            <>
+              <input
+                id={`node-${i}`}
+                type="radio"
+                style={position}
+                name="outage"
+                checked={name === "Warehouse"}
+                aria-describedby={`impact-${i}`}
+              />
+              <label for={`node-${i}`} style={position}>
+                {name}
+              </label>
+              <svg viewBox="0 0 400 240" preserveAspectRatio="none" aria-hidden="true">
+                <path d={path} />
+              </svg>
+              <p id={`impact-${i}`}>{result}</p>
+            </>
+          );
+        })}
+      </div>
+    </div>
+    <div class="repos">
+      {edgeProjects.map((project) => (
+        <a href={project.url} target="_blank" rel="noopener">
+          <Icon name={project.icon ?? project.category} size={23} />
+          <div>
+            <h3>{project.name}</h3>
+            <p>{project.description}</p>
+          </div>
+          <Icon name="out" size={17} />
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
+<style>
+  section {
+    border-top: 1px solid var(--line);
+    padding-block: clamp(42px, 5vw, 76px);
+  }
+  .eyebrow {
+    color: var(--accent);
+  }
+  h2 {
+    margin: 14px 0;
+  }
+  section > p {
+    max-width: 65ch;
+    font-size: 1.1rem;
+  }
+  .collection {
+    margin-top: 32px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(28px, 5vw, 86px);
+    align-items: center;
+  }
+  .repos a {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 18px;
+    padding-block: 22px;
+    align-items: baseline;
+  }
+  .repos a + a {
+    border-top: 1px solid var(--line);
+  }
+  .repos a :global(svg) {
+    color: var(--accent);
+    align-self: start;
+  }
+  .repos a:hover h3 {
+    color: var(--accent);
+  }
+  .repos p {
+    margin-top: 7px;
+    line-height: 1.5;
+  }
+  .demo {
+    border: 1px solid #ffffff20;
+    border-radius: var(--radius);
+    padding: clamp(20px, 2.4vw, 38px);
+    background:
+      radial-gradient(#99ffe51c 1px, transparent 1.3px) center/18px 18px,
+      radial-gradient(ellipse at 50% 62%, #103739, #0a161e 72%);
+    color: #f2f6f5;
+    --mint: #88f5db;
+    --accent: var(--mint);
+  }
+  .demo h3 {
+    margin: 18px 0 8px;
+    font-size: clamp(1.35rem, 2vw, 1.8rem);
+  }
+  .demo > p {
+    color: #b8c9cf;
+    font-size: 0.96rem;
+  }
+  .network {
+    position: relative;
+    margin: 20px auto 60px;
+    max-width: 460px;
+    height: 260px;
+    font-family: var(--font-mono);
+  }
+  .network svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    stroke: #406065;
+    fill: none;
+    stroke-width: 2;
+  }
+  .network input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+  }
+  label {
+    position: absolute;
+    z-index: 1;
+    transform: translate(-50%, -50%);
+    padding: 12px 13px;
+    border-radius: 10px;
+    border: 1px solid #58807e;
+    background: #10282d;
+    cursor: pointer;
+    font-size: clamp(0.75rem, 1vw, 0.88rem);
+    white-space: nowrap;
+  }
+  input:focus-visible + label {
+    outline: 2px solid white;
+    outline-offset: 4px;
+  }
+  label:hover {
+    border-color: var(--mint);
+  }
+  input:checked + label {
+    background: #ffb086;
+    border-color: #ffceb3;
+    color: #231818;
+    box-shadow: 0 0 28px #ff7a4744;
+  }
+  .network p {
+    position: absolute;
+    top: calc(100% + 12px);
+    width: 100%;
+    text-align: center;
+    color: var(--mint);
+    font-size: 0.8rem;
+    line-height: 1.5;
+  }
+  label + svg,
+  .network p {
+    display: none;
+  }
+  input:checked + label + svg,
+  input:checked + label + svg + p {
+    display: block;
+  }
+  .network label + svg {
+    stroke: var(--mint);
+    filter: drop-shadow(0 0 5px #69f6d392);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    label + svg path {
+      stroke-dasharray: 8 4;
+      animation: trace 1.2s linear 3;
+    }
+    @keyframes trace {
+      to {
+        stroke-dashoffset: -36;
+      }
+    }
+  }
+  @media (max-width: 850px) {
+    .collection {
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    .repos a {
+      gap: 12px;
+    }
+    .repos a:last-child {
+      padding-bottom: 0;
+    }
+    .network {
+      max-width: 400px;
+    }
+  }
+  @media (max-width: 400px) {
+    label {
+      padding: 12px 8px;
+      font-size: 0.7rem;
+    }
+    .network {
+      margin-inline: -8px;
+    }
+  }
+</style>

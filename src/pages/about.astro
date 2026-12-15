@@ -6,7 +6,8 @@ import { projects } from "../data/projects";
 const detours = [
   ["Our Family Brain", "How do we keep everyone in sync when plans change?", "graph"],
   ["Novel Adaptations", "Which books are making their way to the screen?", "app"],
-  ["GetPreparedStuff", "What does my household need to be prepared?", "list"],
+  ["Poké Chess", "How much can a single evolution change a battle?", "game"],
+  ["Abacus", "How can I keep the same standards across dozens of projects?", "tool"],
 ] as const;
 ---
 
@@ -271,6 +272,11 @@ const detours = [
     background:
       repeating-radial-gradient(circle at 100% 0%, #ffffff28 0 2px, transparent 2px 9px),
       linear-gradient(125deg, #d24d26, #85262c);
+  }
+  .small-art[data-type="3"] {
+    background:
+      radial-gradient(circle, #ffffff42 2px, transparent 3px) 0 0 / 12px 12px,
+      linear-gradient(125deg, #345bbf, #14255d);
   }
   .detours a:hover .small-art {
     transform: rotate(-6deg) scale(1.09);

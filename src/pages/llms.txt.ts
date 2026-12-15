@@ -1,6 +1,6 @@
 import type { APIRoute } from "astro";
 import { socials } from "../data/links";
-import { featuredProjects, projects, type Project } from "../data/projects";
+import { edgeProjects, featuredProjects, projects, type Project } from "../data/projects";
 
 const oneLine = (p: Project) => {
   const first = p.description.split(/(?<=[.!?])\s/)[0];
@@ -10,7 +10,10 @@ const oneLine = (p: Project) => {
 export const GET: APIRoute = () => {
   const clients = projects.filter((p) => p.category === "client");
   const more = projects.filter(
-    (p) => !featuredProjects.some((featured) => featured.url === p.url) && p.category !== "client",
+    (p) =>
+      !featuredProjects.some((featured) => featured.url === p.url) &&
+      !edgeProjects.includes(p) &&
+      p.category !== "client",
   );
 
   const lines = [
@@ -37,6 +40,10 @@ export const GET: APIRoute = () => {
     "### Selected work",
     "",
     ...featuredProjects.map(oneLine),
+    "",
+    "### The Edge projects",
+    "",
+    ...edgeProjects.map(oneLine),
     "",
     "### More",
     "",

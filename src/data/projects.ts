@@ -6,7 +6,8 @@ export interface Project {
   description: string;
   category: Category;
   tags: string[];
-  icon?: "graph" | "mail" | "analytics";
+  alias?: string;
+  icon?: "graph" | "mail" | "analytics" | "key";
 }
 
 export const CATEGORIES: { id: Category | "all"; label: string }[] = [
@@ -26,7 +27,7 @@ export const projects: Project[] = [
     icon: "graph",
     url: "https://github.com/tannerwj/edge-graph-db",
     description:
-      "A graph database that runs on Cloudflare. Trace dependencies and explore paths through HTTP or MCP.",
+      "A graph database for tracing dependencies, from a single service to everything that relies on it.",
     category: "source",
     tags: ["Database", "Cloudflare", "MCP"],
   },
@@ -42,9 +43,9 @@ export const projects: Project[] = [
     name: "Edge Webmaster",
     icon: "analytics",
     url: "https://github.com/tannerwj/edge-webmaster",
-    description: "Search data, analytics and performance reports in one dashboard for you and your agents.",
+    description: "Check search traffic and page speed, then choose which sites your AI agents can access.",
     category: "source",
-    tags: ["Analytics", "MCP"],
+    tags: ["Analytics", "Cloudflare", "MCP"],
   },
   {
     name: "Poké Royale",
@@ -72,7 +73,8 @@ export const projects: Project[] = [
   {
     name: "Abacus",
     url: "https://github.com/tannerwj/abacus",
-    description: "Run consistent lint, complexity, dependency and bundle checks across TypeScript projects.",
+    description:
+      "A TypeScript toolkit that checks the same code quality rules and bundle size limits locally and in CI.",
     category: "source",
     tags: ["TypeScript", "CLI"],
   },
@@ -229,12 +231,14 @@ export const projects: Project[] = [
     tags: ["Fun"],
   },
   {
-    name: "Johnson ID",
+    name: "Edge IDP",
+    alias: "Johnson ID",
+    icon: "key",
     url: "https://github.com/tannerwj/edge-idp",
     description:
-      "A personal identity provider — passkey-only OIDC sign-in for my apps, built on Cloudflare Workers. Open source, so anyone can deploy their own.",
+      "Sign in to your apps with one passkey. I use it to run my own identity provider, Johnson ID.",
     category: "source",
-    tags: ["Identity", "Security"],
+    tags: ["Identity", "OIDC", "Cloudflare"],
   },
   {
     name: "Health",
@@ -255,9 +259,9 @@ export const projects: Project[] = [
     name: "Poké Chess",
     url: "https://poke-chess.tannerwj.com",
     description:
-      "Not literally chess — a Pokémon autobattler. Draft a team, merge three to evolve, and battle through campaigns or live lobbies with up to 32 players.",
+      "Draft a team and evolve your Pokémon by merging three of a kind. Battle solo or in lobbies of up to 32.",
     category: "game",
-    tags: ["Multiplayer", "Strategy"],
+    tags: ["Multiplayer", "Strategy", "Autobattler"],
   },
   {
     name: "Poké Warden",
@@ -351,11 +355,13 @@ export const projects: Project[] = [
   },
 ];
 
+export const edgeProjects = projects.filter((p) => p.url.startsWith("https://github.com/tannerwj/edge-"));
+
 const selection = [
   ["Our Family Brain", "brain"],
   ["Novel Adaptations", "novel"],
-  ["GetPreparedStuff", "supplies"],
-  ["SwiftOOT", "terrain"],
+  ["Poké Chess", "chess"],
+  ["Abacus", "abacus"],
 ] as const;
 
 export const featuredProjects = selection.map(([name, artwork]) => {

@@ -6,7 +6,18 @@ import Icon from "./Icon.astro";
 const entries = [
   { name: "Home", url: "/", type: "Page", keywords: "" },
   ...nav.map(({ label, href }) => ({ name: label, url: href, type: "Page", keywords: "" })),
-  ...projects.map((p) => ({ name: p.name, url: p.url, type: "Project", keywords: p.tags.join(" ") })),
+  {
+    name: "The Edge projects",
+    url: "/#edge",
+    type: "Page",
+    keywords: "edge- Cloudflare Workers open source",
+  },
+  ...projects.map((p) => ({
+    name: p.name,
+    url: p.url,
+    type: "Project",
+    keywords: [...p.tags, p.url.split("/").pop(), p.alias].join(" "),
+  })),
   ...linkGroups.flatMap((g) =>
     g.items.map((i) => ({
       name: i.name,

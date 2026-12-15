@@ -43,6 +43,16 @@ test('home highlights the featured projects', { platforms: ['web'] }, async ({ a
   }
 });
 
+test('Edge Graph traces both routes to Gateway and isolates individual branches', { platforms: ['web'] }, async ({ app, screen }) => {
+  await app.open('/#edge');
+  const edge = screen.getByRole('region', 'The Edge projects');
+  await expect(edge.getByText('5 services affected. Two paths lead to Gateway.')).toBeVisible();
+  await edge.getByText('Search').tap();
+  await expect(edge.getByText('An outage affects Catalog and Gateway.')).toBeVisible();
+  await edge.getByRole('radio', 'Search').press('ArrowRight');
+  await expect(edge.getByText('An outage affects Checkout and Gateway.')).toBeVisible();
+});
+
 test('filtered list URLs survive reload and reset from an empty result', { platforms: ['web'] }, async ({ app, screen, browser }) => {
   await app.open('/projects');
   const search = screen.getByLabel('Search projects');

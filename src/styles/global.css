@@ -652,7 +652,7 @@ terrain-view:not(:defined) .controls {
   transition: transform 0.9s cubic-bezier(0.2, 0.65, 0.2, 1);
 }
 
-.terrain-print {
+.abacus {
   --base: #0f1539;
   --deep: #293e9a;
   --hi: #dfebff;
@@ -673,7 +673,7 @@ terrain-view:not(:defined) .controls {
   --mid: #d394ff;
   --lo: #8431db;
 }
-.supplies {
+.chess {
   --base: #082326;
   --deep: #14534d;
   --hi: #ccffd7;
