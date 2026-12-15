@@ -6,7 +6,6 @@ export interface Project {
   description: string;
   category: Category;
   tags: string[];
-  featured?: boolean;
   icon?: "graph" | "mail" | "analytics";
 }
 
@@ -30,7 +29,6 @@ export const projects: Project[] = [
       "A graph database that runs on Cloudflare. Trace dependencies and explore paths through HTTP or MCP.",
     category: "source",
     tags: ["Database", "Cloudflare", "MCP"],
-    featured: true,
   },
   {
     name: "Edge Mail",
@@ -169,7 +167,6 @@ export const projects: Project[] = [
     description: "Track books on their way to the screen, from the first rights deal to opening night.",
     category: "app",
     tags: ["Books", "AI", "Community"],
-    featured: true,
   },
   {
     name: "Our Family Brain",
@@ -178,7 +175,6 @@ export const projects: Project[] = [
       "One place for the family calendar, meals, chores and notes, shared with everyone’s AI assistants.",
     category: "app",
     tags: ["AI", "Family"],
-    featured: true,
   },
   {
     name: "Can My Agent",
@@ -202,7 +198,6 @@ export const projects: Project[] = [
       "A deadpan-serious observatory for filing triangles between real stars. Real ephemerides, Latin names, a persistent registry.",
     category: "experiment",
     tags: ["Astronomy", "Fun"],
-    featured: true,
   },
 
   {
@@ -356,4 +351,15 @@ export const projects: Project[] = [
   },
 ];
 
-export const featuredProjects = projects.filter((p) => p.featured);
+const selection = [
+  ["Our Family Brain", "brain"],
+  ["Novel Adaptations", "novel"],
+  ["GetPreparedStuff", "supplies"],
+  ["SwiftOOT", "terrain"],
+] as const;
+
+export const featuredProjects = selection.map(([name, artwork]) => {
+  const project = projects.find((p) => p.name === name);
+  if (!project) throw new Error(`Missing featured project ${name}`);
+  return { ...project, artwork };
+});

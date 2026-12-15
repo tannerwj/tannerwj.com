@@ -2,14 +2,7 @@
 import { featuredProjects } from "../data/projects";
 ---
 
-<div
-  class="terminal"
-  id="tj-terminal"
-  data-featured={featuredProjects
-    .slice(0, 4)
-    .map((p) => p.name)
-    .join(" · ")}
->
+<div class="terminal" id="tj-terminal" data-featured={featuredProjects.map((p) => p.name).join(" · ")}>
   <div class="terminal-bar" aria-hidden="true">
     <span class="t-dot"></span>
     <span class="t-dot"></span>
@@ -58,7 +51,7 @@ import { featuredProjects } from "../data/projects";
       help: ["commands: whoami · projects · now · theme · links · clear", "try hello or sudo"],
       whoami: ["tanner johnson. utah. curious by nature."],
       projects: ["Selected work · " + root.dataset.featured, "full index → /projects"],
-      now: ["learning by building. lately, exploring what people can do with AI."],
+      now: ["exploring complex systems and how small changes ripple through them."],
       links: ["friends? → /links has everything. you're welcome."],
       theme: ["theme toggled. you're welcome."],
       sudo: ["nice try."],

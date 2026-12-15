@@ -45,9 +45,9 @@ import { featuredProjects, projects } from "../data/projects";
       </a>
     </div>
     <div class="bento">
-      {featuredProjects.slice(0, 4).map((project) => (
+      {featuredProjects.map((project) => (
         <a class="feature" href={project.url} target="_blank" rel="noopener">
-          <Artwork name={project.name} />
+          <Artwork type={project.artwork} />
           <div class="feature-text">
             <h3>
               {project.name}

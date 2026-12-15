@@ -4,9 +4,9 @@ import Icon from "../components/Icon.astro";
 import { socials } from "../data/links";
 import { projects } from "../data/projects";
 const detours = [
-  ["Triangulum", "What if you could claim a triangle in the night sky?", "experiment"],
+  ["Our Family Brain", "How do we keep everyone in sync when plans change?", "graph"],
   ["Novel Adaptations", "Which books are making their way to the screen?", "app"],
-  ["Learn", "How can I find that idea I saved six months ago?", "search"],
+  ["GetPreparedStuff", "What does my household need to be prepared?", "list"],
 ] as const;
 ---
 
@@ -30,12 +30,13 @@ const detours = [
             out what it takes, and make it happen.
           </p>
           <p>
-            I’m particularly drawn to software, security, artificial intelligence, and the ways technology can
-            amplify human capability.
+            I’m fascinated by <strong>complex systems</strong>. Move one appointment on a family calendar and
+            suddenly three people need a different plan. I like tracing those connections and finding the
+            small changes that make the whole thing work better.
           </p>
           <p>
-            My interests extend well beyond technology, though. Books, health, astronomy, and a growing list
-            of other curiosities have a way of turning into projects.
+            That curiosity takes me from security and artificial intelligence to health and astronomy.
+            I also love books, so I built a way to follow their progress from page to screen.
           </p>
           <p>I like having something new to learn, something to build, and something to look forward to.</p>
         </div>
@@ -71,7 +72,7 @@ const detours = [
     </section>
     <section class="detours">
       <div class="section-head">
-        <h2>Side quests</h2>
+        <h2>Questions I’ve explored</h2>
         <a class="more" href="/projects/">
           All {projects.length} projects <Icon name="next" />
         </a>
@@ -231,6 +232,9 @@ const detours = [
   }
   .detours {
     padding: 34px 0 90px;
+  }
+  .detours .more {
+    white-space: nowrap;
   }
   .detours > a {
     gap: 24px;

@@ -14,7 +14,7 @@ Use Node.js 22.23.4 or later in the 22.x series, or Node.js 24.8.0 or newer.
 ## Content
 
 - Edit `src/data/site.ts` for site metadata and navigation.
-- Edit `src/data/projects.ts` for the project directory and `/llms.txt`. The homepage shows the first four featured projects.
+- Edit `src/data/projects.ts` for the project directory and `/llms.txt`. The ordered `selection` list pairs each featured project with its homepage artwork.
 - Edit `src/data/links.ts` for referrals and social profiles. Each referral has a share page at `/s/<slug>` that opens its row on `/links`.
 
 Run `npm run projects:review` with GitHub CLI and the project-scoped Cloudflare CLI signed in to compare the catalog against public GitHub repositories, Pages projects and Workers. The report stays local and may include private services or aliases. Verify each destination before adding it to the catalog.

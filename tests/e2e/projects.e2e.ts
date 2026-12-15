@@ -38,7 +38,7 @@ test('filters show the matching projects and restore the full list', { platforms
 test('home highlights the featured projects', { platforms: ['web'] }, async ({ app, screen }) => {
   await app.open('/');
   const section = screen.getByRole('region', 'Featured projects');
-  for (const project of featuredProjects.slice(0, 4)) {
+  for (const project of featuredProjects) {
     await expect(section.getByRole('heading', project.name)).toBeVisible();
   }
 });

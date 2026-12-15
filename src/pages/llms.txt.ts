@@ -9,7 +9,9 @@ const oneLine = (p: Project) => {
 
 export const GET: APIRoute = () => {
   const clients = projects.filter((p) => p.category === "client");
-  const more = projects.filter((p) => !p.featured && p.category !== "client");
+  const more = projects.filter(
+    (p) => !featuredProjects.some((featured) => featured.url === p.url) && p.category !== "client",
+  );
 
   const lines = [
     "# tannerwj.com",
@@ -20,8 +22,9 @@ export const GET: APIRoute = () => {
     "## About",
     "",
     "I’m Tanner. I live in Utah, and I’m endlessly curious. I value agency — the ability",
-    "to take an idea, figure out what it takes, and make it happen. My projects grow",
-    "out of my interests in software, security, AI, books, health, and astronomy.",
+    "to take an idea, figure out what it takes, and make it happen. I love tracing",
+    "how small changes ripple through complex systems, from a family calendar",
+    "to the ways people and AI work together.",
     "",
     "- Home: https://tannerwj.com/",
     "- About: https://tannerwj.com/about",

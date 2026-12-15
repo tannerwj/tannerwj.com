@@ -4,7 +4,7 @@ export const site = {
   url: "https://tannerwj.com",
   title: "Tanner Johnson — Curious by Nature",
   description:
-    "I’m Tanner Johnson. I live in Utah, and I’m endlessly curious. I learn by building projects around software, AI, books, health, and astronomy.",
+    "I’m Tanner Johnson. I live in Utah and love figuring out how complex systems work, from the way families coordinate to how people and AI work together.",
   location: "Utah, USA",
   ogImage: "/og.png",
 };
