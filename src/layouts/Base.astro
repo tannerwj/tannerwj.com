@@ -4,7 +4,7 @@ import Search from "../components/Search.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import { socials } from "../data/links";
-import { site, shareOrigin } from "../data/site";
+import { site } from "../data/site";
 import "../styles/global.css";
 import "@fontsource-variable/space-grotesk";
 import "@fontsource-variable/jetbrains-mono";
@@ -28,7 +28,7 @@ const {
 } = Astro.props;
 
 const canonical = new URL(path, site.url).href;
-const og = new URL(ogImage, shareOrigin).href;
+const og = new URL(ogImage, site.url).href;
 
 const personSchema = {
   "@context": "https://schema.org",
@@ -58,7 +58,7 @@ const personSchema = {
     <meta property="og:site_name" content={site.domain} />
     <meta property="og:title" content={ogTitle ?? title} />
     <meta property="og:description" content={description} />
-    <meta property="og:url" content={new URL(path, shareOrigin).href} />
+    <meta property="og:url" content={canonical} />
     <meta property="og:image" content={og} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:creator" content="@tannerwj" />

@@ -17,8 +17,7 @@
     "test:e2e": "e2e run",
     "check": "astro build && node scripts/check-e2e.mjs",
     "prepare": "git config core.hooksPath .githooks || true",
-    "projects:review": "node scripts/review-projects.mjs",
-    "build:beta": "astro build --mode beta --outDir dist-beta && echo \"  X-Robots-Tag: noindex, nofollow\" >> dist-beta/_headers"
+    "projects:review": "node scripts/review-projects.mjs"
   },
   "type": "module",
   "version": "2.0.0",

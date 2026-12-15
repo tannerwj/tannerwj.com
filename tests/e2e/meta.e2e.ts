@@ -30,11 +30,7 @@ describe('meta', { platforms: ['node'] }, () => {
 
   test('security headers are served', async () => {
     const res = await fetch(new URL('/', BASE_URL));
-    if (SHARE_ORIGIN === 'https://beta.tannerwj.com') {
-      expect(res.headers.get('x-robots-tag')).toBe('noindex, nofollow');
-    } else {
-      expect(res.headers.get('x-robots-tag') ?? '').not.toContain('noindex');
-    }
+    expect(res.headers.get('x-robots-tag') ?? '').not.toContain('noindex');
     expect(res.headers.get('x-frame-options')).toBe('DENY');
     expect(res.headers.get('x-content-type-options')).toBe('nosniff');
     expect(res.headers.get('referrer-policy')).toBe('strict-origin-when-cross-origin');

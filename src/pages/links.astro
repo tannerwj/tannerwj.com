@@ -4,7 +4,7 @@ import Icon from "../components/Icon.astro";
 import "../styles/links.css";
 import Base from "../layouts/Base.astro";
 import { linkGroups, linkSlug } from "../data/links";
-import { shareOrigin } from "../data/site";
+import { site } from "../data/site";
 const intro = "Tools, services, and products I use and recommend. A few perks for you, too.";
 ---
 
@@ -50,7 +50,7 @@ const intro = "Tools, services, and products I use and recommend. A few perks fo
         {group.items.map((item) => {
           const slug = linkSlug(item.name);
           const anchor = `link-${slug}`;
-          const share = `${shareOrigin}/s/${slug}/`;
+          const share = `${site.url}/s/${slug}/`;
           return (
             <div class="link-row" id={anchor}>
               <a class="link-main" href={item.url} target="_blank" rel="noopener sponsored">

@@ -1,7 +1,6 @@
 node_modules/
 .astro/
 dist/
-dist-beta/
 build/
 .wrangler/
 .cloudflare/

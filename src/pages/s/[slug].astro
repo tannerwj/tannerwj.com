@@ -1,7 +1,7 @@
 ---
 import { existsSync } from "node:fs";
 import { linkGroups, linkSlug, type LinkItem } from "../../data/links";
-import { site, shareOrigin } from "../../data/site";
+import { site } from "../../data/site";
 
 export function getStaticPaths() {
   return linkGroups.flatMap((group) =>
@@ -26,8 +26,8 @@ interface Props {
 
 const { item, slug, ogImage } = Astro.props;
 const target = `/links/#link-${slug}`;
-const shareUrl = `${shareOrigin}/s/${slug}/`;
-const imageUrl = new URL(ogImage, shareOrigin).href;
+const shareUrl = `${site.url}/s/${slug}/`;
+const imageUrl = new URL(ogImage, site.url).href;
 const ogTitleText = `${item.name} — Tanner Johnson recommends`;
 const ogDescription = item.perk ? `${item.perk}. ${item.blurb}` : item.blurb;
 ---
