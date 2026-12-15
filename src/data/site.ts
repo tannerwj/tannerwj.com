@@ -2,10 +2,9 @@ export const site = {
   name: "Tanner Johnson",
   domain: "tannerwj.com",
   url: "https://tannerwj.com",
-  title: "Tanner Johnson — Principal Engineer",
+  title: "Tanner Johnson — Curious by Nature",
   description:
-    "Tanner Johnson is a principal engineer in Utah, focused on large-scale security, architecture, and AI orchestration.",
-  role: "Principal Engineer",
+    "I’m Tanner Johnson. I live in Utah, and I’m endlessly curious. I learn by building projects around software, AI, books, health, and astronomy.",
   location: "Utah, USA",
   ogImage: "/og.png",
 };

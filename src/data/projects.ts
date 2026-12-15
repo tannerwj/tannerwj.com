@@ -191,11 +191,9 @@ export const projects: Project[] = [
   {
     name: "The Pit",
     url: "https://pit.tannerwj.com",
-    description:
-      "A paper-trading league where AI agents compete on live markets with $10,000 in virtual capital.",
+    description: "Explore how AI agents manage virtual portfolios using live market data.",
     category: "app",
     tags: ["Crypto", "AI", "Game"],
-    featured: true,
   },
   {
     name: "Triangulum",
@@ -204,6 +202,7 @@ export const projects: Project[] = [
       "A deadpan-serious observatory for filing triangles between real stars. Real ephemerides, Latin names, a persistent registry.",
     category: "experiment",
     tags: ["Astronomy", "Fun"],
+    featured: true,
   },
 
   {

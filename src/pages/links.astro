@@ -5,14 +5,15 @@ import "../styles/links.css";
 import Base from "../layouts/Base.astro";
 import { linkGroups, linkSlug } from "../data/links";
 import { shareOrigin } from "../data/site";
+const intro = "Tools, services, and products I use and recommend. A few perks for you, too.";
 ---
 
 <Base
   title="Links"
-  description="Tanner Johnson's link-in-bio — referral links and services he actually recommends, most with a perk for you too."
+  description={intro}
   path="/links/"
   ogImage="/og/links.png"
-  ogTitle="Tanner's Links — stuff I actually recommend"
+  ogTitle="Links I recommend — Tanner Johnson"
 >
   <link-directory class="wrap">
     <header class="page-head wallet">
@@ -23,7 +24,7 @@ import { shareOrigin } from "../data/site";
         <h1>
           Links<span>.</span>
         </h1>
-        <p class="lede">Tools and services I use, with a few perks to pass along.</p>
+        <p class="lede">{intro}</p>
       </div>
       <Deck />
     </header>

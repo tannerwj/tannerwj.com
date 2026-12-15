@@ -35,7 +35,7 @@ const personSchema = {
   "@type": "Person",
   name: site.name,
   url: site.url,
-  jobTitle: site.role,
+  description: site.description,
   address: { "@type": "PostalAddress", addressRegion: "UT", addressCountry: "US" },
   sameAs: socials.map(({ url }) => url),
 };

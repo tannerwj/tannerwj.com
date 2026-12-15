@@ -342,6 +342,7 @@ kbd {
   font-size: clamp(1.13rem, 1.49vw, 1.49rem);
   line-height: 1.52;
   max-width: 22em;
+  text-wrap: balance;
   letter-spacing: -0.024em;
 }
 .actions {
@@ -672,7 +673,7 @@ terrain-view:not(:defined) .controls {
   --mid: #d394ff;
   --lo: #8431db;
 }
-.pit {
+.triangulum {
   --base: #082326;
   --deep: #14534d;
   --hi: #ccffd7;

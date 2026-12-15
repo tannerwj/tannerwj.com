@@ -3,7 +3,7 @@ import { projects } from '../../src/data/projects';
 import { BASE_URL, SHARE_ORIGIN } from './support/base-url';
 
 const PAGES = [
-  { path: '/', title: 'Tanner Johnson — Principal Engineer', og: 'og.png' },
+  { path: '/', title: 'Tanner Johnson — Curious by Nature', og: 'og.png' },
   { path: '/projects/', title: 'Projects — Tanner Johnson', og: 'og.png' },
   { path: '/about/', title: 'About — Tanner Johnson', og: 'og.png' },
   { path: '/links/', title: 'Links', og: 'og/links.png' },

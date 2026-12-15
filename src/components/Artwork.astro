@@ -6,7 +6,7 @@ const type =
       "Edge Graph": "graph",
       "Novel Adaptations": "novel",
       "Our Family Brain": "brain",
-      "The Pit": "pit",
+      Triangulum: "triangulum",
     } as Record<string, string>
   )[name] ?? "graph";
 const points = Array.from({ length: 32 }, (_, i) => {
@@ -97,17 +97,24 @@ const points = Array.from({ length: 32 }, (_, i) => {
         ))}
       </g>
     )}
-    {type === "pit" && (
-      <g transform="translate(0 180) skewY(-7)">
-        {Array.from({ length: 50 }, (_, i) => {
-          const n = 30 + 105 * (0.5 + 0.5 * Math.sin(i * 0.28 + 1)) + 27 * Math.sin(i * 6.9);
-          return (
-            <g transform={`translate(${i * 13 - 10} ${110 + 35 * Math.cos(i * 0.22)})`}>
-              <path d={`M0 0v-${n}l8 -4v${n}Z`} fill="url(#pit-sheet)" />
-              <path d={`M4 -${n}v-25`} stroke="var(--hi)" />
-            </g>
-          );
-        })}
+    {type === "triangulum" && (
+      <g transform="translate(300 150) rotate(-12)">
+        {Array.from({ length: 42 }, (_, i) => (
+          <path
+            d="M0 -134 180 103 -180 103Z"
+            transform={`rotate(${i * 2.2}) scale(${1 - i * 0.019})`}
+            stroke="url(#triangulum-sheet)"
+            stroke-width="1.8"
+            fill="none"
+          />
+        ))}
+        {[
+          [0, -134],
+          [180, 103],
+          [-180, 103],
+        ].map(([cx, cy]) => (
+          <circle cx={cx} cy={cy} r="8" fill="url(#triangulum-orb)" />
+        ))}
       </g>
     )}
   </svg>

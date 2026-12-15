@@ -37,9 +37,9 @@ test('terminal: whoami prints a bio and clear removes it', { platforms: ['web'] 
   const input = screen.getByLabel('Terminal input');
   await input.scrollIntoView();
   await term(input, 'whoami');
-  await expect(screen.getByText(/principal engineer/)).toBeVisible();
+  await expect(browser.locator('#term-body').getByText(/curious by nature/)).toBeVisible();
   await term(input, 'clear');
-  await expect(screen.getByText(/principal engineer/)).toHaveCount(0);
+  await expect(browser.locator('#term-body').getByText(/curious by nature/)).toHaveCount(0);
 
   await expect(browser.locator('#term-input')).toBeVisible();
 });

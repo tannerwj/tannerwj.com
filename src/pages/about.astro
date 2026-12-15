@@ -5,8 +5,8 @@ import { socials } from "../data/links";
 import { projects } from "../data/projects";
 const detours = [
   ["Triangulum", "What if you could claim a triangle in the night sky?", "experiment"],
-  ["The Pit", "What happens when AI agents trade against each other?", "analytics"],
-  ["Sweats", "How strange can a daily comic get?", "app"],
+  ["Novel Adaptations", "Which books are making their way to the screen?", "app"],
+  ["Learn", "How can I find that idea I saved six months ago?", "search"],
 ] as const;
 ---
 
@@ -23,15 +23,21 @@ const detours = [
           </h1>
         </header>
         <div class="bio">
-          <p class="lede">I’m Tanner, a principal engineer based in Utah.</p>
+          <p class="lede">I’m Tanner. I live in Utah, and I’m endlessly curious.</p>
           <p>
-            I work on large-scale security, architecture, and AI orchestration. I design systems that hold up
-            for the people and agents using them.
+            I love learning how things work, developing new skills, and expanding what I can do for myself.
+            One of the things I value most is <strong>agency</strong> — the ability to take an idea, figure
+            out what it takes, and make it happen.
           </p>
           <p>
-            Off the clock, I turn odd questions into working software. Sometimes that means building a star
-            observatory with a very serious filing system.
+            I’m particularly drawn to software, security, artificial intelligence, and the ways technology can
+            amplify human capability.
           </p>
+          <p>
+            My interests extend well beyond technology, though. Books, health, astronomy, and a growing list
+            of other curiosities have a way of turning into projects.
+          </p>
+          <p>I like having something new to learn, something to build, and something to look forward to.</p>
         </div>
         <nav class="contact" aria-label="Profiles">
           {socials.map((s) => (
@@ -91,7 +97,7 @@ const detours = [
 <style>
   .profile {
     display: grid;
-    grid-template-columns: 0.92fr 1fr;
+    grid-template-columns: 1.05fr 1fr;
     align-items: center;
     gap: 7%;
     padding: clamp(58px, 6vw, 92px) 0;
@@ -100,13 +106,13 @@ const detours = [
     margin-bottom: 28px;
   }
   .bio {
-    font-size: clamp(1.02rem, 1.32vw, 1.23rem);
+    font-size: clamp(1rem, 1.23vw, 1.15rem);
     max-width: 48ch;
     letter-spacing: -0.018em;
     line-height: 1.64;
   }
   .bio p + p {
-    margin-top: 1.1em;
+    margin-top: 0.95em;
   }
   .bio .lede {
     color: var(--ink);

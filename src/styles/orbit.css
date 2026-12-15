@@ -14,7 +14,12 @@ project-index {
 .intro {
   z-index: 1;
   pointer-events: none;
-  padding-block: 50px;
+  padding-block: 44px;
+}
+.intro .lede {
+  max-width: 40ch;
+  font-size: clamp(1rem, 1.29vw, 1.21rem);
+  text-wrap: balance;
 }
 .pick,
 .shuffle,
@@ -24,7 +29,7 @@ project-index {
   gap: 10px;
 }
 .pick {
-  margin-top: 32px;
+  margin-top: 24px;
   gap: 20px;
 }
 .pick > * {
@@ -200,7 +205,7 @@ project-index {
     margin-top: 38px;
   }
   .galaxy h1 {
-    margin-bottom: 0;
+    margin-bottom: 15px;
   }
   .orbit-map {
     width: min(100%, 540px);
