@@ -1,6 +1,8 @@
 ---
 import Base from "../layouts/Base.astro";
 import ProjectCard from "../components/ProjectCard.astro";
+import Orbit from "../components/Orbit.astro";
+import "../styles/orbit.css";
 import Icon from "../components/Icon.astro";
 import { projects, CATEGORIES } from "../data/projects";
 ---
@@ -11,15 +13,8 @@ import { projects, CATEGORIES } from "../data/projects";
   path="/projects/"
 >
   <div class="wrap subpage">
-    <header class="page-head">
-      <span class="eyebrow">
-        <span class="beacon"></span> Project index
-      </span>
-      <h1>
-        Projects<span>.</span>
-      </h1>
-    </header>
     <project-index>
+      <Orbit />
       <div class="toolrow">
         <label class="search-box">
           <Icon name="search" />
@@ -50,8 +45,8 @@ import { projects, CATEGORIES } from "../data/projects";
         </span>
       </div>
       <div class="grid">
-        {projects.map((project) => (
-          <ProjectCard project={project} />
+        {projects.map((project, index) => (
+          <ProjectCard project={project} index={index} />
         ))}
       </div>
       <div class="empty" hidden>
@@ -62,6 +57,8 @@ import { projects, CATEGORIES } from "../data/projects";
   </div>
 </Base>
 <script>
+  import "../scripts/prints";
+  import { installOrbit } from "../scripts/orbit";
   import { searchFor } from "../scripts/search";
   customElements.define(
     "project-index",
@@ -69,6 +66,7 @@ import { projects, CATEGORIES } from "../data/projects";
       connectedCallback() {
         const input = this.querySelector("input")!;
         const cards = [...this.querySelectorAll<HTMLElement>(".card")];
+        const updateOrbit = installOrbit(this, cards);
         const buttons = [...this.querySelectorAll<HTMLButtonElement>("[data-filter]")];
         const layouts = [...this.querySelectorAll<HTMLButtonElement>(".layouts button")];
         const url = new URL(location.href);
@@ -84,6 +82,7 @@ import { projects, CATEGORIES } from "../data/projects";
             card.hidden = !(category === "all" || card.dataset.category === category) || !matches(text);
             if (!card.hidden) count++;
           }
+          updateOrbit();
           for (const b of buttons) b.setAttribute("aria-pressed", String(b.dataset.filter === category));
           this.querySelector(".grid")!.classList.toggle("rows", list);
           layouts.forEach((b, i) => b.setAttribute("aria-pressed", String(Boolean(i) === list)));

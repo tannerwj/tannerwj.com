@@ -1,73 +1,309 @@
 ---
 import Base from "../layouts/Base.astro";
+import Icon from "../components/Icon.astro";
 import { socials } from "../data/links";
-import { site } from "../data/site";
 import { projects } from "../data/projects";
+const detours = [
+  ["Triangulum", "What if you could claim a triangle in the night sky?", "experiment"],
+  ["The Pit", "What happens when AI agents trade against each other?", "analytics"],
+  ["Sweats", "How strange can a daily comic get?", "app"],
+] as const;
 ---
 
 <Base title="About — Tanner Johnson" path="/about/">
-  <div class="wrap subpage">
-    <header class="page-head">
-      <span class="eyebrow">
-        <span class="beacon"></span> Tanner Johnson
-      </span>
-      <h1>
-        About<span>.</span>
-      </h1>
-    </header>
-
-    <div class="about-grid">
-      <div class="prose">
-        <p class="lede">I'm Tanner — a principal engineer in Utah.</p>
-        <p>
-          My main thing is <strong>large-scale security, architecture, and AI orchestration</strong> —
-          designing systems that hold up for humans and agents alike.
-        </p>
-        <p>
-          The smaller stuff — a trading game, a daily comic, a deadpan-serious star observatory — are one-off
-          side quests. If an idea is interesting, it gets built.
-        </p>
-        <p style="margin-top: 2rem">
-          <a class="primary" href="/projects/">
-            See the work →
-          </a>
-        </p>
-      </div>
-
-      <aside>
-        <ul class="fact-list">
-          <li>
-            <span class="k">Name</span>
-            <span class="v">{site.name}</span>
-          </li>
-          <li>
-            <span class="k">Based in</span>
-            <span class="v">{site.location}</span>
-          </li>
-          <li>
-            <span class="k">Role</span>
-            <span class="v">{site.role}</span>
-          </li>
-          <li>
-            <span class="k">Projects</span>
-            <span class="v">
-              <a class="text-link" href="/projects/">
-                {projects.length} and counting →
-              </a>
-            </span>
-          </li>
+  <div class="wrap">
+    <section class="profile">
+      <div>
+        <header class="page-head">
+          <span class="eyebrow">
+            <span class="beacon"></span> Tanner Johnson
+          </span>
+          <h1>
+            About<span>.</span>
+          </h1>
+        </header>
+        <div class="bio">
+          <p class="lede">I’m Tanner, a principal engineer based in Utah.</p>
+          <p>
+            I work on large-scale security, architecture, and AI orchestration. I design systems that hold up
+            for the people and agents using them.
+          </p>
+          <p>
+            Off the clock, I turn odd questions into working software. Sometimes that means building a star
+            observatory with a very serious filing system.
+          </p>
+        </div>
+        <nav class="contact" aria-label="Profiles">
           {socials.map((s) => (
-            <li>
-              <span class="k">{s.name}</span>
-              <span class="v">
-                <a class="text-link" href={s.url} target="_blank" rel="noopener">
-                  {s.handle} ↗
-                </a>
-              </span>
-            </li>
+            <a href={s.url} target="_blank" rel="noopener">
+              {s.name}
+              <Icon name="out" size={16} />
+            </a>
           ))}
-        </ul>
-      </aside>
-    </div>
+        </nav>
+      </div>
+      <utah-canyon>
+        <div class="window">
+          <canvas
+            width="800"
+            height="680"
+            role="img"
+            aria-label="An illustrated Utah canyon that changes with the time of day"
+          ></canvas>
+          <div class="postmark mono">Utah, USA</div>
+        </div>
+        <div class="day">
+          <output class="mono" aria-live="off" for="hour">
+            00:00
+          </output>
+          <input id="hour" type="range" aria-label="Time of day in Utah" min="0" max="1439" />
+          <button type="button" aria-pressed="true" title="Return to the current time in Utah">
+            Live
+          </button>
+        </div>
+      </utah-canyon>
+    </section>
+    <section class="detours">
+      <div class="section-head">
+        <h2>Side quests</h2>
+        <a class="more" href="/projects/">
+          All {projects.length} projects <Icon name="next" />
+        </a>
+      </div>
+      {detours.map(([name, question, icon], i) => (
+        <a href={projects.find((p) => p.name === name)!.url} rel="noopener" target="_blank">
+          <span class="small-art" data-type={i}>
+            <Icon name={icon} size={28} />
+          </span>
+          <span>{question}</span>
+          <strong>
+            {name}
+            <Icon name="out" />
+          </strong>
+        </a>
+      ))}
+    </section>
   </div>
 </Base>
+<script>
+  import "../scripts/canyon";
+</script>
+<style>
+  .profile {
+    display: grid;
+    grid-template-columns: 0.92fr 1fr;
+    align-items: center;
+    gap: 7%;
+    padding: clamp(58px, 6vw, 92px) 0;
+  }
+  .page-head {
+    margin-bottom: 28px;
+  }
+  .bio {
+    font-size: clamp(1.02rem, 1.32vw, 1.23rem);
+    max-width: 48ch;
+    letter-spacing: -0.018em;
+    line-height: 1.64;
+  }
+  .bio p + p {
+    margin-top: 1.1em;
+  }
+  .bio .lede {
+    color: var(--ink);
+    font-size: 1.42em;
+    line-height: 1.28;
+    letter-spacing: -0.04em;
+    text-wrap: balance;
+  }
+  .contact,
+  .contact a,
+  .day,
+  .day button,
+  .detours > a,
+  .detours strong {
+    display: flex;
+    align-items: center;
+  }
+  .contact {
+    gap: clamp(16px, 2vw, 30px);
+    margin-top: 32px;
+  }
+  .contact a,
+  .detours strong {
+    gap: 7px;
+    font-weight: 560;
+  }
+  .contact :global(svg),
+  .detours strong :global(svg) {
+    color: var(--accent);
+  }
+  .contact a:hover,
+  .detours a:hover,
+  .detours a:hover strong {
+    color: var(--accent);
+  }
+  utah-canyon {
+    display: block;
+    min-width: 0;
+  }
+  .window {
+    border-radius: 50% 50% 18px 18px / 58% 58% 18px 18px;
+    overflow: hidden;
+    position: relative;
+    background: linear-gradient(#253570, #fb9953);
+  }
+  canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .postmark {
+    position: absolute;
+    bottom: 5%;
+    left: 6%;
+    color: #ffeada;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    font-size: 0.72rem;
+  }
+  .day {
+    gap: 16px;
+    margin: 15px 0 0;
+    justify-content: space-between;
+    font-size: 0.88rem;
+  }
+  .day input {
+    cursor: ew-resize;
+    appearance: none;
+    background: linear-gradient(
+      to right,
+      #272763,
+      #975ca7,
+      #f8ae75,
+      #92d4ff,
+      #8bcff7,
+      #ff9f6d,
+      #9e4da5,
+      #282464
+    );
+    height: 6px;
+    border-radius: 10px;
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    border-block: 14px solid transparent;
+    background-clip: padding-box;
+    box-sizing: content-box;
+  }
+  .day input::-webkit-slider-thumb {
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: white;
+    border: 2px solid #152031;
+    box-shadow: 0 0 0 1px #fff;
+  }
+  .day button {
+    gap: 7px;
+    padding: 6px 13px;
+    border-radius: 30px;
+    border: 1px solid var(--line-strong);
+    font-weight: 550;
+  }
+  .day button:before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+  .day button[aria-pressed="true"],
+  .day button:hover {
+    color: var(--accent);
+    background: var(--accent-soft);
+  }
+  .detours {
+    padding: 34px 0 90px;
+  }
+  .detours > a {
+    gap: 24px;
+    border-top: 1px solid var(--line);
+    padding: 22px 0;
+    font-size: clamp(1.08rem, 1.55vw, 1.45rem);
+    letter-spacing: -0.03em;
+  }
+  .detours strong {
+    margin-left: auto;
+    font-size: 1rem;
+    letter-spacing: 0;
+    white-space: nowrap;
+  }
+  .small-art {
+    display: grid;
+    place-items: center;
+    width: 80px;
+    height: 60px;
+    border-radius: 10px;
+    flex-shrink: 0;
+    color: white;
+    background:
+      repeating-radial-gradient(ellipse at bottom left, #ffffff20 0 1px, transparent 2px 6px),
+      linear-gradient(125deg, #5739c1, #233486);
+    transition: transform 0.4s;
+  }
+  .small-art[data-type="1"] {
+    background:
+      repeating-linear-gradient(115deg, #ffffff21 0 1px, transparent 2px 8px),
+      linear-gradient(125deg, #167462, #083733);
+  }
+  .small-art[data-type="2"] {
+    background:
+      repeating-radial-gradient(circle at 100% 0%, #ffffff28 0 2px, transparent 2px 9px),
+      linear-gradient(125deg, #d24d26, #85262c);
+  }
+  .detours a:hover .small-art {
+    transform: rotate(-6deg) scale(1.09);
+  }
+  @media (max-width: 870px) {
+    .profile {
+      grid-template-columns: 1fr;
+      gap: 40px;
+      padding: 44px 0;
+    }
+    .bio {
+      max-width: 60ch;
+    }
+    utah-canyon {
+      max-width: 540px;
+      justify-self: center;
+    }
+    .detours > a {
+      display: grid;
+      grid-template-columns: 60px auto;
+      gap: 8px 16px;
+    }
+    .small-art {
+      width: 60px;
+      grid-row: span 2;
+    }
+    .detours strong {
+      margin-left: 0;
+      font-size: 0.9rem;
+    }
+    .detours {
+      padding: 15px 0 50px;
+    }
+  }
+  @media (max-width: 420px) {
+    .profile {
+      gap: 28px;
+    }
+    .contact a {
+      font-size: 0.9rem;
+    }
+    .contact {
+      gap: 14px;
+    }
+  }
+</style>

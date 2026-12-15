@@ -30,3 +30,17 @@ test('links: referral disclosure is present', { platforms: ['web'] }, async ({ a
   await app.open('/links');
   await expect(screen.getByText(/referral links that may earn me credit/)).toBeVisible();
 });
+
+test('recommendations filter by card and text and reset on a shared link', { platforms: ['web'] }, async ({ app, browser, screen }) => {
+  await app.open('/links/');
+  await browser.locator('.pass .spine').nth(1).tap();
+  await expect(screen.getByRole('button', 'Finance & Investing')).toHaveAttribute('aria-pressed', 'true');
+  await screen.getByLabel('Search recommendations').fill('budgeting');
+  await expect(browser.locator('.link-row:visible')).toHaveCount(1);
+  await expect(browser.locator('.link-row:visible .link-name')).toHaveText('Monarch Money');
+  await screen.getByRole('button', 'Search site').tap();
+  const palette = screen.getByLabel('Search site contents');
+  await palette.fill('starlink');
+  await palette.press('Enter');
+  await expect(browser.locator('#link-starlink:target')).toBeVisible();
+});

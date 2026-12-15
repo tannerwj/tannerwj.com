@@ -3,18 +3,98 @@ import Base from "../layouts/Base.astro";
 ---
 
 <Base title="404 — Tanner Johnson" description="Page not found." path="/404" noindex={true}>
-  <div class="wrap" style="padding-block: 6rem; text-align: center">
-    <p class="mono" style="color: var(--faint)">
-      $ 404 — segment not found
-    </p>
-    <h1 style="font-size: clamp(4rem, 14vw, 9rem)">404</h1>
-    <p class="lede" style="margin: 1.5rem auto">
-      This page doesn't exist. The projects do, though.
-    </p>
-    <p style="margin-top: 2rem">
-      <a class="primary" style="margin:auto" href="/">
+  <section class="lost">
+    <span class="eyebrow">Off the map</span>
+    <h1>
+      4<span>0</span>4
+    </h1>
+    <p class="lede">This page doesn't exist. The projects do, though.</p>
+    <div>
+      <a class="primary" href="/">
         ← home
       </a>
-    </p>
-  </div>
+      <a href="/projects/">Explore projects →</a>
+    </div>
+  </section>
 </Base>
+<style>
+  .lost {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 72vh;
+    padding: 70px 5%;
+    overflow: hidden;
+    position: relative;
+    isolation: isolate;
+    text-align: center;
+  }
+  .lost:before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 11% 20%, var(--muted) 1px, transparent 1.5px) 0 0/103px 113px,
+      radial-gradient(circle at 81% 78%, var(--accent) 0.7px, transparent 1px) 0 0/78px 59px;
+    mask-image: radial-gradient(ellipse, #0007, transparent 75%);
+    z-index: -1;
+  }
+  .lost h1 {
+    font-size: clamp(8rem, 24vw, 19rem);
+    margin: 0.1em 0;
+    letter-spacing: 0;
+    white-space: nowrap;
+  }
+  .lost h1 span {
+    display: inline-block;
+    vertical-align: baseline;
+    line-height: 0.68em;
+    width: 0.68em;
+    height: 0.68em;
+    position: relative;
+    border-radius: 50%;
+    color: transparent;
+    background: #060819;
+    box-shadow:
+      0 0 3px 2px #fff,
+      0 0 24px 7px #7effed,
+      0 0 80px 18px #446de3,
+      inset 0 0 0.1em #232c6c;
+    margin: 0 0.05em;
+    transition: rotate 0.9s;
+  }
+  .lost h1 span:before,
+  .lost h1 span:after {
+    content: "";
+    position: absolute;
+    inset: 24% -50%;
+    rotate: -24deg;
+    border-radius: 50%;
+    background:
+      repeating-radial-gradient(ellipse, transparent 0 1px, #fdfcfda8 2px, transparent 3px 4px),
+      conic-gradient(#3871f8, #d2fffe, #81ede7, #a377f4, #3871f8);
+    mask:
+      radial-gradient(ellipse closest-side, transparent 62%, #000 72%, transparent),
+      linear-gradient(90deg, #000 22%, transparent 29% 71%, #000 78%),
+      linear-gradient(transparent 50%, black 50%);
+    mask-composite: intersect, add;
+  }
+  .lost h1 span:after {
+    filter: blur(6px);
+    opacity: 0.7;
+  }
+  .lost h1:hover span {
+    rotate: 48deg;
+  }
+  .lost div {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    margin-top: 32px;
+    font-size: 0.95rem;
+  }
+  .lost .lede {
+    text-wrap: balance;
+  }
+</style>

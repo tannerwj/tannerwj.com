@@ -58,3 +58,16 @@ test('filtered list URLs survive reload and reset from an empty result', { platf
   await screen.getByRole('button', 'Reset filters').tap();
   await expect(screen.getByText(`${projects.length} projects`)).toBeVisible();
 });
+
+test('project orbits and shuffle respect filters', { platforms: ['web'] }, async ({ app, screen, browser }) => {
+  await app.open('/projects/');
+  const picked = browser.locator('.picked-project');
+  const shuffle = screen.getByRole('button', 'Shuffle projects');
+  await expect(picked).toHaveText('Edge Graph');
+  await shuffle.tap();
+  expect(await picked.getAttribute('href')).not.toBe(projects[0].url);
+  await screen.getByLabel('Search projects').fill('Poké Warden');
+  await expect(picked).toHaveText('Poké Warden');
+  await expect(browser.locator('.planet:enabled')).toHaveCount(1);
+  await expect(picked).toHaveAttribute('href', 'https://poke-warden.tannerwj.com');
+});

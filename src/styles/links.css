@@ -1,0 +1,214 @@
+link-directory {
+  display: block;
+  padding-bottom: 70px;
+}
+.wallet {
+  display: grid;
+  grid-template-columns: 43% 53%;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 48px;
+  margin-bottom: 42px;
+}
+.wallet .lede {
+  max-width: 33ch;
+}
+.wallet .deck {
+  margin-bottom: 12px;
+}
+.directory-tools .filters {
+  margin-bottom: 44px;
+}
+.link-group {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 48px;
+}
+.link-group h2 {
+  grid-column: 1/-1;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 1.6rem;
+  letter-spacing: -0.04em;
+  margin-bottom: 5px;
+}
+.link-group h2:before {
+  content: "";
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--paper);
+  box-shadow: 0 0 15px color-mix(in srgb, var(--paper) 36%, transparent);
+}
+.link-row {
+  --tint: var(--paper);
+  --edge: var(--line);
+  position: relative;
+  display: flex;
+  isolation: isolate;
+  scroll-margin-top: 100px;
+  transition: transform 0.22s;
+}
+[data-theme="light"] .link-row {
+  --tint: color-mix(in srgb, var(--paper) 42%, black);
+}
+.link-row:before,
+.link-row:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 18px;
+  z-index: -1;
+  background: var(--edge);
+  mask:
+    radial-gradient(circle 10px at 0 calc(100% - 58px), transparent 96%, #000),
+    radial-gradient(circle 10px at 100% calc(100% - 58px), transparent 96%, #000);
+  mask-composite: intersect;
+}
+.link-row:after {
+  inset: 1px;
+  z-index: -1;
+  background:
+    linear-gradient(115deg, color-mix(in srgb, var(--paper) 7%, transparent), transparent 65%), var(--surface);
+  border-radius: 17px;
+  mask:
+    radial-gradient(circle 11px at -1px calc(100% - 57px), transparent 96%, #000),
+    radial-gradient(circle 11px at calc(100% + 1px) calc(100% - 57px), transparent 96%, #000);
+  mask-composite: intersect;
+}
+.link-row:has(:focus-visible),
+.link-row:hover,
+.link-row:target {
+  --edge: var(--tint);
+}
+.link-row:target {
+  box-shadow: 0 0 30px color-mix(in srgb, var(--tint) 16%, transparent);
+  border-radius: 18px;
+}
+.link-main:not(:has(.perk)) {
+  padding-bottom: 64px;
+}
+.link-main {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 26px 28px 0;
+  border-radius: 18px;
+}
+.link-name {
+  font-size: 1.42rem;
+  line-height: 1.25;
+  letter-spacing: -0.04em;
+  font-weight: 580;
+  padding-right: 24px;
+}
+.link-blurb {
+  color: var(--muted);
+  font-size: 0.96rem;
+  margin: 12px 0 24px;
+}
+.link-main .i-out {
+  position: absolute;
+  top: 30px;
+  right: 25px;
+  color: var(--tint);
+}
+.perk {
+  display: flex;
+  align-items: center;
+  min-height: 58px;
+  margin-top: auto;
+  border-top: 1px dashed var(--line-strong);
+  color: var(--tint);
+  font-size: 0.9rem;
+  font-weight: 540;
+  line-height: 1.28;
+  padding: 9px 104px 9px 0;
+}
+.copy-link {
+  position: absolute;
+  right: 20px;
+  bottom: 10px;
+  display: flex;
+  gap: 7px;
+  padding: 8px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--muted);
+  border-radius: 8px;
+}
+.copy-link:hover,
+.copy-link.done {
+  color: var(--tint);
+  background: color-mix(in srgb, var(--tint) 8%, transparent);
+}
+.copy-link .ic-check,
+.copy-link.done .ic-link {
+  display: none;
+}
+.copy-link.done .ic-check {
+  display: block;
+}
+@media (hover: hover) {
+  .link-row:hover {
+    transform: translateY(-3px);
+  }
+}
+@media (max-width: 960px) {
+  .link-group {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 760px) {
+  .wallet {
+    grid-template-columns: 1fr;
+    gap: 22px;
+    margin: 0 0 20px;
+    padding-top: 38px;
+  }
+  .wallet .lede {
+    font-size: 1rem;
+  }
+  .wallet h1 {
+    margin-bottom: 14px;
+  }
+  .wallet .deck {
+    width: min(95%, 460px);
+    justify-self: center;
+  }
+  .directory-tools .filters {
+    margin-bottom: 30px;
+  }
+  .link-group {
+    gap: 13px;
+    margin-bottom: 35px;
+  }
+  .link-group h2 {
+    font-size: 1.34rem;
+  }
+  .link-main {
+    padding: 20px 19px 0;
+  }
+  .link-main .i-out {
+    top: 23px;
+    right: 18px;
+  }
+  .link-blurb {
+    font-size: 0.9rem;
+    margin: 10px 0 20px;
+  }
+  .link-name {
+    font-size: 1.24rem;
+  }
+  .perk {
+    font-size: 0.81rem;
+    padding-right: 83px;
+  }
+  .copy-link {
+    right: 10px;
+    font-size: 0.75rem;
+    gap: 5px;
+  }
+}

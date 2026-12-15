@@ -3,11 +3,16 @@ import type { Project } from "../data/projects";
 import Icon from "./Icon.astro";
 interface Props {
   project: Project;
+  index: number;
 }
-const { project: p } = Astro.props;
+const { project: p, index } = Astro.props;
+const seed = Array.from(p.name).reduce((n, c) => (n * 31 + c.charCodeAt(0)) >>> 0, 9);
 ---
 
 <a class="card" href={p.url} target="_blank" rel="noopener" data-category={p.category}>
+  <project-print aria-hidden="true">
+    <canvas data-index={index} data-seed={seed}></canvas>
+  </project-print>
   <span class="tile">
     <Icon name={p.icon ?? p.category} size={22} />
   </span>

@@ -1,16 +1,10 @@
+import { random } from "./random";
 const scenes = ["Wasatch Range", "Desert dunes", "Salt flats"];
-const tau = Math.PI * 2;
 const mix = (a: number, b: number, t: number) => a + (b - a) * t;
 const clamp = (n: number) => Math.max(0, Math.min(n, 1));
 const bell = (n: number) => Math.exp(-n * n);
 const smooth = (n: number) => n * n * (3 - 2 * n);
 
-function random(seed: number) {
-  return () => {
-    seed = (Math.imul(1664525, seed) + 1013904223) >>> 0;
-    return seed / 4294967296;
-  };
-}
 const rng = random(997);
 const lattice = Float32Array.from({ length: 65536 }, () => rng() - 0.5);
 function noise(x: number, z: number) {

@@ -1,0 +1,51 @@
+---
+import { projects } from "../data/projects";
+import Icon from "./Icon.astro";
+const rings = 7;
+const colors = ["#8ff8d6", "#82b6ff", "#ffb887", "#ff8d96", "#c7a0ff", "#81e1ff", "#f8df95"];
+const counts = Array.from({ length: rings }, (_, i) => projects.filter((_, n) => n % rings === i).length);
+---
+
+<header class="page-head galaxy">
+  <div class="intro">
+    <span class="eyebrow">
+      <span class="beacon"></span> Project index
+    </span>
+    <h1>
+      Projects<span>.</span>
+    </h1>
+    <div class="pick">
+      <button class="shuffle" aria-label="Shuffle projects" title="Show a random matching project">
+        <Icon name="shuffle" />
+        Shuffle
+      </button>
+      <a class="picked-project" href={projects[0].url} rel="noopener" target="_blank">
+        <span aria-live="polite">{projects[0].name}</span>
+        <Icon name="out" size={16} />
+      </a>
+    </div>
+  </div>
+  <div class="orbit-map" role="group" aria-label="Project orbits. Use arrow keys to explore.">
+    <canvas aria-hidden="true" width="1440" height="720"></canvas>
+    <div class="core"></div>
+    {projects.map((p, i) => {
+      const ring = i % rings;
+      const angle = (Math.floor(i / rings) / counts[ring] + ring * 0.049 + 0.12) * Math.PI * 2;
+      const r = 78 + ring * 44;
+      const u = r * Math.cos(angle),
+        v = r * 0.355 * Math.sin(angle);
+      const x = 50 + (u * 0.978 + v * 0.208) / 7.2,
+        y = 50 + (v * 0.978 - u * 0.208) / 3.6;
+      return (
+        <button
+          class="planet"
+          tabindex={i === 0 ? 0 : -1}
+          title={p.name}
+          aria-label={p.name}
+          aria-pressed={i === 0 ? "true" : "false"}
+          style={`left:${x}%;top:${y}%;--tint:${colors[(i * 3 + Math.floor(i / 7)) % 7]};--size:${((i * 13) % 9) + 8}px`}
+        ></button>
+      );
+    })}
+  </div>
+</header>

@@ -1,4 +1,7 @@
 ---
+import Deck, { shades } from "../components/Deck.astro";
+import Icon from "../components/Icon.astro";
+import "../styles/links.css";
 import Base from "../layouts/Base.astro";
 import { linkGroups, linkSlug } from "../data/links";
 import { shareOrigin } from "../data/site";
@@ -11,22 +14,37 @@ import { shareOrigin } from "../data/site";
   ogImage="/og/links.png"
   ogTitle="Tanner's Links — stuff I actually recommend"
 >
-  <div class="wrap subpage">
-    <header class="page-head">
-      <span class="eyebrow">
-        <span class="beacon"></span> Recommendations
-      </span>
-      <h1>
-        Links<span>.</span>
-      </h1>
-      <p class="lede">
-        Everything I actually recommend. These are referral links — in most cases they come with a perk for
-        you too.
-      </p>
+  <link-directory class="wrap">
+    <header class="page-head wallet">
+      <div>
+        <span class="eyebrow">
+          <span class="beacon"></span> Recommendations
+        </span>
+        <h1>
+          Links<span>.</span>
+        </h1>
+        <p class="lede">Tools and services I use, with a few perks to pass along.</p>
+      </div>
+      <Deck />
     </header>
-
-    {linkGroups.map((group) => (
-      <section class="link-group" aria-label={group.title}>
+    <div class="directory-tools">
+      <label class="search-box">
+        <Icon name="search" />
+        <input type="search" placeholder="Find a recommendation" aria-label="Search recommendations" />
+      </label>
+      <div class="filters" role="group" aria-label="Filter recommendations">
+        <button aria-pressed="true">All</button>
+        {linkGroups.map((g) => (
+          <button aria-pressed="false">{g.title}</button>
+        ))}
+      </div>
+    </div>
+    <div class="empty" hidden>
+      <p>No matching recommendations.</p>
+      <button class="primary">Reset filters</button>
+    </div>
+    {linkGroups.map((group, i) => (
+      <section class="link-group" aria-label={group.title} style={`--paper:${shades[i]}`}>
         <h2>{group.title}</h2>
         {group.items.map((item) => {
           const slug = linkSlug(item.name);
@@ -35,12 +53,10 @@ import { shareOrigin } from "../data/site";
           return (
             <div class="link-row" id={anchor}>
               <a class="link-main" href={item.url} target="_blank" rel="noopener sponsored">
+                <Icon name="out" size={20} />
                 <span class="link-name">{item.name}</span>
                 <span class="link-blurb">{item.blurb}</span>
                 {item.perk && <span class="perk">{item.perk}</span>}
-                <span class="go" aria-hidden="true">
-                  &rarr;
-                </span>
               </a>
               <button
                 class="copy-link"
@@ -49,6 +65,7 @@ import { shareOrigin } from "../data/site";
                 title="Copy link to this"
                 aria-label={`Copy share link for ${item.name}`}
               >
+                <span aria-live="polite">Copy link</span>
                 <svg
                   class="ic-link"
                   width="16"
@@ -88,57 +105,8 @@ import { shareOrigin } from "../data/site";
     <p class="muted">
       Some links are referral links that may earn me credit or a commission at no extra cost to you.
     </p>
-  </div>
-
+  </link-directory>
   <script>
-    function initLinks() {
-      document.querySelectorAll<HTMLButtonElement>(".copy-link").forEach((btn) => {
-        if (btn.dataset.bound) return;
-        btn.dataset.bound = "1";
-        btn.addEventListener("click", async () => {
-          const url = btn.dataset.share || "";
-          let ok = false;
-          try {
-            await navigator.clipboard.writeText(url);
-            ok = true;
-          } catch {
-            try {
-              const ta = document.createElement("textarea");
-              ta.value = url;
-              ta.style.position = "fixed";
-              ta.style.opacity = "0";
-              document.body.appendChild(ta);
-              ta.select();
-              ok = document.execCommand("copy");
-              ta.remove();
-            } catch {
-              return;
-            }
-          }
-          if (ok) {
-            btn.classList.add("done");
-            setTimeout(() => btn.classList.remove("done"), 1600);
-          }
-        });
-      });
-
-      const id = location.hash.slice(1);
-      if (id) {
-        const el = document.getElementById(id);
-        if (el && el.classList.contains("link-row")) {
-          const smooth = !matchMedia("(prefers-reduced-motion: reduce)").matches;
-          requestAnimationFrame(() => {
-            el.scrollIntoView({ behavior: smooth ? "smooth" : "auto", block: "center" });
-            el.classList.remove("flash");
-            void el.offsetWidth;
-            el.classList.add("flash");
-            setTimeout(() => el.classList.remove("flash"), 2600);
-          });
-        }
-      }
-    }
-
-    document.addEventListener("astro:page-load", initLinks);
-    initLinks();
+    import "../scripts/links";
   </script>
 </Base>

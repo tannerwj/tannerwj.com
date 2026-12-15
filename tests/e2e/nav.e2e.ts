@@ -68,3 +68,13 @@ test('landscape controls wrap in both directions and keep motion paused', { plat
   await screen.getByRole('button', 'Play motion').tap();
   await expect(screen.getByRole('button', 'Pause motion')).toBeVisible();
 });
+
+test('Utah clock switches from live time to a chosen time and back', { platforms: ['web'] }, async ({ app, browser, screen }) => {
+  await app.open('/about/');
+  const live = screen.getByRole('button', 'Live');
+  await screen.getByLabel('Time of day in Utah').press('End');
+  await expect(browser.locator('utah-canyon output')).toHaveText('23:59');
+  await expect(live).toHaveAttribute('aria-pressed', 'false');
+  await live.tap();
+  await expect(live).toHaveAttribute('aria-pressed', 'true');
+});
